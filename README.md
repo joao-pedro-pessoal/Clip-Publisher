@@ -16,7 +16,7 @@ Cada destino tem registo independente de estado, com proteção contra duplicado
 
 - `config/rules.json`: preferências de publicação; inicialmente desativadas.
 - `scripts/scan_clips.py`: inventário local; não publica nem modifica os vídeos.
-- TikTok: falta configurar a conta de destino e testar o primeiro clipe.
+- TikTok: [integração oficial por rascunhos](docs/tiktok-official.md), sem intermediários; pendente de elegibilidade, aprovação do âmbito e autorização da conta.
 - YouTube e Instagram: fase seguinte.
 
 Nenhuma credencial deve ser guardada em Git. Mantém o repositório privado se os clipes ainda não estiverem publicados. A data, conta e texto devem ser confirmados no fluxo de revisão antes do primeiro envio.
