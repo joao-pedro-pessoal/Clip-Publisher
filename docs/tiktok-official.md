@@ -6,7 +6,7 @@ Objetivo: receber os clipes do repositório, preparar metadados e enviá-los à 
 
 - Direct Post exige `video.publish`, auditoria para publicações públicas e apresentação das opções do criador. As orientações oficiais não aceitam utilitários de publicação destinados apenas às contas de quem desenvolve ou da respetiva equipa. Não assumir elegibilidade para este projeto privado.
 - Upload API envia o vídeo como rascunho à caixa de entrada. Requer aplicação registada, aprovação do âmbito `video.upload` e autorização explícita da conta. A publicação final acontece no TikTok. Este âmbito também está sujeito à decisão do TikTok; não é uma forma de evitar revisão.
-- Até cinco rascunhos pendentes por 24 horas por utilizador. Não criar duplicados.
+- Até cinco uploads pendentes por utilizador num período de 24 horas. A fila pode conter muitos mais clipes: respeita a ordem de entrada, evita duplicados, consulta o estado dos envios pendentes e aguarda quando o serviço sinalizar que o limite foi atingido. O limite é do TikTok, incluindo rascunhos feitos por outros clientes; não se presume que cinco vagas estão disponíveis. Não enviar um novo clipe enquanto o estado do anterior for incerto.
 - A ligação oficial por OAuth e os segredos ficam no servidor. Nenhum token, segredo ou URL de upload temporária deve ser guardado em Git.
 - O upload do MP4 pode usar FILE_UPLOAD a partir de um trabalhador que leia a fonte GitHub autorizada, sem disponibilizar o vídeo num URL público.
 - O endpoint de rascunhos de vídeo não contém campo de título/legenda: mostrar ao utilizador texto e hashtags preparados, para confirmar e inserir na app TikTok. Não prometer preenchimento automático do texto via Upload API.
