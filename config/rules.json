@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "publishing_enabled": false,
+  "timezone": "Europe/Lisbon",
+  "platforms": {
+    "tiktok": {"enabled": false, "title_rules": null, "caption_rules": null, "hashtag_rules": null, "posts_per_day": null},
+    "youtube": {"enabled": false, "title_rules": null, "caption_rules": null, "hashtag_rules": null, "posts_per_day": null},
+    "instagram": {"enabled": false, "title_rules": null, "caption_rules": null, "hashtag_rules": null, "posts_per_day": null}
+  }
+}
