@@ -3,8 +3,29 @@
   "publishing_enabled": false,
   "timezone": "Europe/Lisbon",
   "platforms": {
-    "tiktok": {"enabled": false, "title_rules": null, "caption_rules": null, "hashtag_rules": null, "posts_per_day": null},
-    "youtube": {"enabled": false, "title_rules": null, "caption_rules": null, "hashtag_rules": null, "posts_per_day": null},
-    "instagram": {"enabled": false, "title_rules": null, "caption_rules": null, "hashtag_rules": null, "posts_per_day": null}
+    "tiktok": {
+      "enabled": false,
+      "title_rules": null,
+      "caption_rules": null,
+      "hashtag_rules": null,
+      "posts_per_day": null,
+      "provider": "official_tiktok_api",
+      "integration_mode": "draft_upload",
+      "required_scope": "video.upload"
+    },
+    "youtube": {
+      "enabled": false,
+      "title_rules": null,
+      "caption_rules": null,
+      "hashtag_rules": null,
+      "posts_per_day": null
+    },
+    "instagram": {
+      "enabled": false,
+      "title_rules": null,
+      "caption_rules": null,
+      "hashtag_rules": null,
+      "posts_per_day": null
+    }
   }
 }
