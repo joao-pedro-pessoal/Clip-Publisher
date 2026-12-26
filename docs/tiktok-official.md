@@ -1,4 +1,6 @@
-# Integração TikTok oficial — sem intermediário
+# Integração TikTok oficial — estudo arquivado para o projeto privado
+
+**Decisão recomendada (26/12/2026): não submeter esta aplicação privada para revisão.** As [App Review Guidelines](https://developers.tiktok.com/docs/en/app-review-guidelines) excluem aplicações de utilização privada ou pessoal, não apenas a modalidade Direct Post. O teste em Sandbox não constitui aprovação para produção. Preservar o estudo para uma futura utilização elegível; continuar com uma integração de publicação autorizada, escolhida pelo proprietário. Nenhuma ligação a um intermediário é ativada automaticamente.
 
 Objetivo: receber os clipes do repositório, preparar metadados e enviá-los à caixa de entrada TikTok utilizando o produto oficial Content Posting API, se o TikTok aprovar a aplicação e o acesso necessário. Não utilizar Buffer, Zernio ou automação de sessão/cookies.
 
