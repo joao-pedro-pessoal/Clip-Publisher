@@ -11,7 +11,14 @@
       "posts_per_day": null,
       "provider": "official_tiktok_api",
       "integration_mode": "draft_upload",
-      "required_scope": "video.upload"
+      "required_scope": "video.upload",
+      "draft_queue": {
+        "strategy": "fifo",
+        "max_pending_uploads_rolling_24h": 5,
+        "on_limit": "wait_and_reconcile",
+        "dedupe_key": "sha256+destination",
+        "auto_publish": false
+      }
     },
     "youtube": {
       "enabled": false,
