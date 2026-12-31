@@ -10,3 +10,6 @@ node_modules/
 generator/.cache/
 generator/output/
 generator/input/
+.publisher/
+*.sqlite3
+*.sqlite3-*

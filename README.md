@@ -1,26 +1,32 @@
 # Clip Publisher
 
-Projeto independente para receber clipes finais e publicar vídeos verticais. Primeira integração: TikTok; futuras: YouTube Shorts e Instagram Reels.
+Preparação privada de vídeos verticais para TikTok `@clipes.cdk` e Instagram `@clipes_cdk`. Cada destino exige revisão e aprovação humana. O agendamento é local e não envia publicações.
 
-## Adicionar clipes
+## Começar
 
-Coloca o MP4 final em `clips/inbox/`, com nome único (ex.: `2026-12-27-001.mp4`), e faz commit em main. Usa apenas vídeos e áudio que estás autorizado a publicar. Preferência: 1080×1920, H.264/AAC e menos de 100 MiB. O upload web do GitHub tem o limite de 25 MiB por ficheiro; ficheiros maiores podem exigir Git ou outro armazenamento autorizado.
+Usa Python 3.11 ou superior em Linux, com a base de fusos horários, FFmpeg, ffprobe e OpenSSL instalados. Não há pacotes Python adicionais.
+
+1. Coloca os MP4 finais e os JSON associados em `clips/inbox/`. Usa apenas material autorizado. Preferência por 1080 × 1920, H.264/AAC e menos de 100 MiB. Não é preciso fazer commit dos vídeos.
+2. Executa `python3 -m publisher scan`. A fila SQLite identifica o conteúdo por SHA-256 e mantém um estado por conta.
+3. Executa `python3 -m publisher dot` para listar os clipes que aguardam texto. O Dot fornece título, legenda e hashtags. A fila inclui sempre `#cdkclips`.
+4. Executa `python3 -m publisher serve` e define uma palavra-passe privada no terminal. Abre o painel local na porta 8765 com o utilizador `review`.
 
 ## Gerar clipes
 
-`generator/` cria clipes verticais a partir de um episódio autorizado e entrega-os nesta inbox depois de revisão. Ver [generator/README.md](generator/README.md). Não publica.
+`generator/` cria clipes verticais e os JSON associados a partir de um episódio autorizado, e entrega-os em `clips/inbox/` depois de revisão. Ver [generator/README.md](generator/README.md). Não publica.
 
-## Processo
+Consulta o [guia de publicação](docs/publicacao.md) para o formato dos JSON, os horários de Lisboa, a validação do Zernio e as ligações em falta.
 
-GitHub → identificação por hash → validação do vídeo → títulos/hashtags de acordo com regras do projeto → revisão → serviço de publicação → confirmação por URL pública.
+## Verificação
 
-Cada destino tem registo independente de estado, com proteção contra duplicados por hash do conteúdo e identidade da conta. Um envio incerto requer reconciliação antes de qualquer repetição.
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/scan_clips.py
+```
 
-## Configuração
+Os testes usam media sintética, SQLite temporário e um servidor HTTPS local. O scanner original continua a permitir um inventário sem escrever na fila.
 
-- `config/rules.json`: preferências de publicação; inicialmente desativadas.
-- `scripts/scan_clips.py`: inventário local; não publica nem modifica os vídeos.
-- TikTok: [integração oficial por rascunhos](docs/tiktok-official.md), sem intermediários; pendente de elegibilidade, aprovação do âmbito e autorização da conta.
-- YouTube e Instagram: fase seguinte.
+## Limites
 
-Nenhuma credencial deve ser guardada em Git. Mantém o repositório privado se os clipes ainda não estiverem publicados. A data, conta e texto devem ser confirmados no fluxo de revisão antes do primeiro envio.
+- Os interruptores de envio em `config/rules.json` permanecem desligados. O [estudo da API oficial do TikTok](docs/tiktok-official.md) está arquivado.
+- O site estático em `web/` é independente do painel. Não coloques vídeos privados, bases de dados nem credenciais no site ou em Git.

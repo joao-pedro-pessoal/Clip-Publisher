@@ -236,6 +236,20 @@ class Media(unittest.TestCase):
         self.assertEqual(len(cdk.read_json(self.box / "delivered.json")["clips"]), 1)
         self.assertEqual(len(list(self.inbox.glob("*.mp4"))), 1)
 
+    def test_queue_accepts_delivery(self):
+        sys.path.insert(0, str(cdk.REPO))
+        from publisher.queue import Queue
+        entry = self.stage()
+        meta = {"sha256": entry["sha256"], "transcript": "Olá.", "required_hashtag": "#cdkclips"}
+        cdk.write_json(self.folder / entry["metadata"], meta)
+        self.deliver()
+        queue = Queue(self.box / "queue.sqlite3", self.inbox)
+        queue.scan()
+        [item] = queue.items()
+        self.assertEqual((item["name"], item["sha256"], item["issue"]), (entry["file"], entry["sha256"], None))
+        self.assertEqual(item["metadata"]["transcript"], "Olá.")
+        self.assertFalse(list(self.inbox.glob("*.part")))
+
     def test_needs_render(self):
         entry = self.stage()
         self.assertFalse(cdk.needs_render(entry, self.folder))

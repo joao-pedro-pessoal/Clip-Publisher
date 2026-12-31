@@ -29,7 +29,7 @@ Depois de ver os clipes:
 python3 generator/cdk_clips.py deliver generator/output/EP001 --clips cdk-EP001-clip01 --confirm-third-party-access
 ```
 
-Copia MP4 e JSON para `clips/inbox/` e atualiza `clips/manifest.json`. Faltam o commit e o push, que são manuais.
+Copia MP4 e JSON para `clips/inbox/` e atualiza `clips/manifest.json`. A fila lê-os aí com `python3 -m publisher scan` ([guia](../docs/publicacao.md)); não é preciso commit se a fila correr na mesma máquina.
 
 > **O repositório é público.** Um MP4 com commit em `clips/inbox/` pode ser visto e descarregado por qualquer pessoa, e continua no histórico do Git mesmo depois de apagado. O JSON inclui a transcrição do excerto. Por isso `deliver` recusa-se sem `--confirm-third-party-access`.
 

@@ -261,8 +261,8 @@ def cmd_deliver(args, inbox=INBOX, delivered_path=DELIVERED):
     if any(c["test_media"] or c["id"].startswith("test-") for c in wanted):
         die("media de teste nunca vai para a inbox de produção")
     if not args.confirm_third_party_access:
-        die("o repositório é público: um MP4 em clips/inbox/ fica acessível a qualquer pessoa, e continua no histórico "
-            "mesmo depois de apagado. Se aceitas isso, repete com --confirm-third-party-access.")
+        die("o repositório é público: um MP4 de clips/inbox/ com commit fica acessível a qualquer pessoa, e continua no "
+            "histórico mesmo depois de apagado. Se aceitas isso, repete com --confirm-third-party-access.")
     existing = {row["sha256"]: row["name"] for row in scan_clips.inventory(inbox)}
     delivered = read_json(delivered_path, empty_manifest())
     done = {c["sha256"] for c in delivered["clips"]}
@@ -282,9 +282,12 @@ def cmd_deliver(args, inbox=INBOX, delivered_path=DELIVERED):
         if entry["sha256"] in existing or entry["sha256"] in done:
             print(f"{entry['id']}: já entregue")
         else:
-            shutil.copyfile(folder / entry["file"], inbox / entry["file"])
             meta = read_json(folder / entry["metadata"]) | {"status": "delivered"}
             write_json(inbox / entry["metadata"], meta)
+            # A fila (`publisher`) lê a inbox a qualquer momento: o MP4 só aparece completo e já com o JSON.
+            partial = inbox / f"{entry['file']}.part"
+            shutil.copyfile(folder / entry["file"], partial)
+            partial.replace(inbox / entry["file"])
             print(f"{entry['id']}: copiado para {inbox}")
         entry["status"] = "delivered"
         if entry["sha256"] not in done:
@@ -292,7 +295,7 @@ def cmd_deliver(args, inbox=INBOX, delivered_path=DELIVERED):
         delivered["runs"][entry["run"]] = {k: v for k, v in manifest["runs"][entry["run"]].items() if k != "last_run"}
     write_json(delivered_path, delivered)
     write_json(folder / "manifest.json", manifest)
-    print("Falta fazer commit e push. A publicação social continua separada e com revisão humana.")
+    print("A fila lê-os com `python3 -m publisher scan`. Commit só se quiseres os vídeos no repositório público.")
 
 
 def main():
