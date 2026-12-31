@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fila de publicação · Clip Publisher</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><img src="/logo.svg" width="38" height="38" alt="">Clip Publisher</div>
+    <span class="badge">Painel privado</span>
+  </header>
+  <main>
+    <section class="heading">
+      <div>
+        <h1>Fila de publicação</h1>
+        <p>Planeamento local · Aprovação obrigatória · Envios desativados</p>
+      </div>
+      <button id="refresh">Atualizar fila</button>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <div class="workspace">
+      <aside>
+        <div class="bar"><h2>Clipes <span id="count"></span></h2>
+          <select aria-label="Filtrar por estado" id="filter"><option value="">Todos os estados</option></select>
+        </div>
+        <div id="list"></div>
+      </aside>
+      <article id="detail" aria-label="Revisão do clipe"></article>
+    </div>
+    <footer>Europe/Lisbon · 10h, 13h, 17h e 21h · Até 4 clipes por dia</footer>
+  </main>
+</body>
+</html>
