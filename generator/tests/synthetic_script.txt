@@ -1,0 +1,88 @@
+# Diálogo inventado, só para testes. Não é conteúdo do CdK.
+# Formato: voz|plano|texto   (voz: A ou B; plano: W = dois visíveis, A ou B = plano fechado)
+A|W|Isto é um episódio sintético, feito apenas para testar o gerador de clipes.
+B|W|Exatamente. Nenhuma destas vozes pertence a uma pessoa real.
+A|W|Hoje vamos falar de cozinha, de viagens e de reparações que correram mal.
+B|W|Vamos começar devagar, que ainda é cedo.
+A|W|Então conta lá, como foi a tua semana?
+B|W|Foi normal. Trabalhei, dormi pouco e bebi demasiado café.
+A|W|Eu também. Na terça-feira choveu o dia inteiro e fiquei em casa.
+B|A|Pois, a chuva não ajudou ninguém.
+A|A|O maior erro da minha vida foi tentar arranjar o esquentador sozinho.
+A|A|Eu vi um vídeo de quatro minutos e achei que já era técnico certificado.
+A|A|Desliguei a água, abri a tampa e tirei um parafuso que parecia não fazer nada.
+A|A|Esse parafuso era a única coisa que segurava o tubo principal.
+A|A|A água saiu com tanta força que o gato mudou de casa.
+A|A|Quando o técnico chegou, olhou para mim e perguntou quem tinha feito aquilo.
+A|A|Eu respondi que tinha sido o inquilino anterior, mas eu moro ali há doze anos.
+A|A|Paguei trezentos euros para aprender que um vídeo não substitui um profissional.
+B|W|E o gato, voltou?
+A|W|Voltou ao terceiro dia, mas nunca mais entrou na cozinha.
+B|W|Eu compreendo perfeitamente o gato.
+A|W|Mudando de assunto, tens viajado?
+B|W|Tenho, mas pouco. Os bilhetes estão caros e eu organizo-me mal.
+A|W|Organizas-te mal como?
+B|B|Nunca confies num amigo que diz que trata de tudo na viagem.
+B|B|O Rui disse que tinha reservado um hotel com vista para o mar.
+B|B|Chegámos à meia-noite e a morada era uma loja de pneus.
+B|B|O dono da loja abriu a janela e já sabia o nome do Rui.
+B|B|Afinal, o Rui tinha reservado o mesmo sítio no ano anterior.
+B|B|Ele caiu duas vezes na mesma burla e ainda deixou cinco estrelas.
+B|B|Dormimos no carro, com vista para o mar, por isso tecnicamente ele cumpriu.
+A|W|Tecnicamente cumpriu, sim senhor.
+B|W|Desde esse dia, sou eu que faço as reservas.
+A|W|E correm melhor?
+B|W|Correm, mas são muito menos divertidas.
+A|W|Há uma coisa que eu queria discutir contigo com calma.
+B|W|Diz lá, estou a ouvir.
+A|W|Porque é que toda a gente tem medo de dizer que não sabe?
+B|W|Dizer não sei é a frase mais inteligente que podes usar numa reunião.
+B|W|Eu passei dois anos a fingir que percebia as folhas de cálculo da empresa.
+A|W|Dois anos inteiros?
+B|W|Dois anos. Eu acenava com a cabeça e escrevia palavras soltas no caderno.
+B|W|Um dia perguntei o que significava uma coluna e ninguém na sala sabia.
+A|W|Ninguém? Nem quem fez a folha?
+B|W|Nem quem fez a folha. Aquela coluna estava errada desde o primeiro dia.
+B|W|Uma pergunta simples poupou à empresa um ano de contas erradas.
+A|W|Portanto, a pergunta parva era a única pergunta séria da sala.
+B|W|Exatamente, e desde então pergunto sempre.
+A|W|Gosto dessa ideia. Vou usar isso amanhã.
+B|W|Usa, mas depois não digas que fui eu.
+A|W|Vamos fazer uma pausa curta para beber água.
+B|W|Boa ideia. Está calor aqui dentro.
+A|W|Já voltámos. Onde é que nós íamos?
+B|W|Íamos falar de comida, finalmente.
+A|A|A minha avó tinha uma regra que mudou a forma como eu cozinho.
+A|A|Ela dizia que a pressa é o único ingrediente que estraga tudo.
+A|A|Um dia fiz o arroz dela em dez minutos, com o lume no máximo.
+A|A|Ela provou uma colher, pousou o garfo e foi buscar pão.
+A|A|Não disse uma palavra, e foi a crítica mais dura que já recebi.
+A|A|Na semana seguinte fiquei uma hora ao lado do tacho, sem mexer no telemóvel.
+A|A|Ela repetiu o prato e disse que agora sim, eu já sabia esperar.
+B|W|Isso é bonito. A minha avó só me dizia para comer mais.
+A|W|Também é uma forma de carinho.
+B|W|É, e funcionou bem demais.
+A|W|Vocês faziam almoços grandes ao domingo?
+B|W|Fazíamos. Éramos vinte pessoas numa sala para oito.
+A|W|E quem lavava a loiça?
+B|W|Sempre os mais novos. Era uma injustiça organizada.
+A|W|Voltando ao esquentador, tenho de repetir a lição.
+A|A|O maior erro da minha vida foi tentar arranjar o esquentador sozinho.
+A|A|Eu vi um vídeo de quatro minutos e achei que já era técnico certificado.
+A|A|Desliguei a água, abri a tampa e tirei um parafuso que parecia não fazer nada.
+A|A|Esse parafuso era a única coisa que segurava o tubo principal.
+A|A|A água saiu com tanta força que o gato mudou de casa.
+B|W|Já contaste essa história há bocado.
+A|W|Pois já, mas continua a doer.
+B|W|Então fica a lição para quem está a ouvir.
+B|B|O dinheiro que poupas ao não chamar um profissional é só um empréstimo.
+B|B|Eu tentei pintar a sala para poupar duzentos euros.
+B|B|Escolhi a cor de noite, com a luz do telemóvel, e parecia um cinzento elegante.
+B|B|De manhã a sala era roxa e a minha mãe estava a caminho para almoçar.
+B|B|Ela entrou, olhou para as paredes e perguntou se eu estava bem.
+B|B|Tive de contratar dois pintores e ainda comprar uma cortina nova.
+B|B|No fim gastei o triplo, mas ganhei uma história e uma sala branca.
+A|W|A sala branca é sempre a resposta certa.
+B|W|É, sobretudo quando a tua mãe vem almoçar.
+A|W|Bom, acho que está feito. Obrigado por este teste.
+B|W|Obrigado eu. Este episódio sintético termina aqui.

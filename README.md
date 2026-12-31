@@ -11,6 +11,10 @@ Usa Python 3.11 ou superior em Linux, com a base de fusos horários, FFmpeg, ffp
 3. Executa `python3 -m publisher dot` para listar os clipes que aguardam texto. O Dot fornece título, legenda e hashtags. A fila inclui sempre `#cdkclips`.
 4. Executa `python3 -m publisher serve` e define uma palavra-passe privada no terminal. Abre o painel local na porta 8765 com o utilizador `review`.
 
+## Gerar clipes
+
+`generator/` cria clipes verticais e os JSON associados a partir de um episódio autorizado, e entrega-os em `clips/inbox/` depois de revisão. Ver [generator/README.md](generator/README.md). Não publica.
+
 Consulta o [guia de publicação](docs/publicacao.md) para o formato dos JSON, os horários de Lisboa, a validação do Zernio e as ligações em falta.
 
 ## Verificação

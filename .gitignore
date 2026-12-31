@@ -5,6 +5,11 @@
 __pycache__/
 *.pyc
 node_modules/
+
+# Gerador de clipes: modelos, episódios, rascunhos e temporários
+generator/.cache/
+generator/output/
+generator/input/
 .publisher/
 *.sqlite3
 *.sqlite3-*
