@@ -73,6 +73,7 @@ Sem `claude` disponível, `--selector auto` passa para a heurística. `--selecto
 
 - Não identifica quem fala. Num plano com duas pessoas mostra as duas; com três ou mais, o split mostra só duas e o JSON avisa.
 - As legendas são automáticas: nomes, calão e fala sobreposta precisam de revisão.
+- A heurística não percebe o assunto: pode acabar já no tema seguinte, e o resumo dela é só o início do excerto. Serve de recurso; preferir o Claude.
 - A escolha dos momentos e os resumos são sugestões; `review_required` é sempre `true`.
 - Só CPU. Ver os tempos medidos em [docs/PILOT.md](docs/PILOT.md).
 

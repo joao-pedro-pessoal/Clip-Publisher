@@ -7,8 +7,8 @@
     "min_seconds": 25,
     "max_seconds": 60,
     "context_max_seconds": 90,
-    "max_overlap": 0.2,
-    "max_text_similarity": 0.5,
+    "max_overlap": 0.0,
+    "max_text_similarity": 0.25,
     "pad_start_seconds": 0.12,
     "pad_end_seconds": 0.35
   },

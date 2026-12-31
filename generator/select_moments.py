@@ -80,11 +80,11 @@ def heuristic(sents, cfg):
                 continue
             span = sents[i:j + 1]
             text = head["text"]
-            score = 30 + 14 * min(2, len(STRONG.findall(text))) + 6 * bool(re.search(r"\d", text)) + 8 * text.endswith("?")
+            score = 45 + 14 * min(2, len(STRONG.findall(text))) + 6 * bool(re.search(r"\d", text)) + 8 * text.endswith("?")
             score -= 25 * bool(DEPENDENT_START.match(text)) + 10 * (len(text.split()) < 5)
             score += 3 * min(5, sum(len(STRONG.findall(s["text"])) for s in span[1:]))
             speech = sum(s["end"] - s["start"] for s in span) / length
-            score += 15 * speech - 0.15 * length - 12 * sents[j]["text"].endswith("?")
+            score += 15 * speech - 0.8 * length - 12 * sents[j]["text"].endswith("?")
             if j + 1 < len(sents):  # terminar numa pausa real, não a meio de um raciocínio
                 score += 8 * min(1.0, sents[j + 1]["start"] - sents[j]["end"])
             found.append(build(sents, i, j, score=max(0, min(100, round(score))), selector="heuristic",
