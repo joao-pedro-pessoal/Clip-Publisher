@@ -185,7 +185,8 @@ def skip_opener(words):
 
 def ask_claude(sents, cfg, options, taken=()):
     lines = "\n".join(f"[{s['id']}] ({s['start']:.1f}-{s['end']:.1f}) {s['text']}" for s in sents)
-    note = "".join(f"- Já existe um clipe entre {t['start']:.0f}s e {t['end']:.0f}s: não o repitas.\n" for t in taken)
+    note = "".join(f"- Já existe um clipe entre {t['start']:.0f}s e {t['end']:.0f}s: não o repitas.\n" if t.get("same_source", True)
+                   else f"- Já existe um clipe com esta conversa: «{' '.join(t['transcript'].split()[:40])}…». Não o repitas.\n" for t in taken)
     prompt = PROMPT.format(count=cfg["max_per_run"], min=cfg["min_seconds"], max=cfg["max_seconds"],
                            hard=cfg["context_max_seconds"], taken=note, lines=lines)
     return run_claude(prompt, SCHEMA, options)["clips"]

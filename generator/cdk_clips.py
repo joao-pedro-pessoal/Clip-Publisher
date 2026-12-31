@@ -80,6 +80,17 @@ def apply_edits(edits, manifest, out, words, run):
         write_json(out / entry["metadata"], meta)
 
 
+def sibling_clips(out, episode):
+    """Clipes já feitos a partir de outro ficheiro do mesmo episódio (EP001 e EP001A): contam para não repetir."""
+    base, found = re.match(r"EP\d+", episode).group(), []
+    for folder in out.parent.glob(f"{base}*"):
+        if folder != out and re.fullmatch(base + "[A-Z]?", folder.name):
+            for entry in read_json(folder / "manifest.json", empty_manifest())["clips"]:
+                text = (read_json(folder / entry["metadata"]) or {}).get("transcript", "")
+                found.append({"start": entry["start_seconds"], "end": entry["end_seconds"], "same_source": False, "transcript": text})
+    return found
+
+
 def needs_render(entry, out):
     """Já entregue nunca se refaz; o resto refaz-se se faltar ou tiver mudado."""
     from quality import scan_clips
@@ -120,8 +131,7 @@ def choose(sents, taken, cfg, selector, log):
     limit = cfg["clips"]["max_per_run"]
     if selector in ("auto", "claude"):
         try:
-            same = [t for t in taken if t["same_source"]]
-            found = sm.from_claude(sents, sm.ask_claude(sents, cfg["clips"], cfg["selection"], same), cfg["clips"], log)
+            found = sm.from_claude(sents, sm.ask_claude(sents, cfg["clips"], cfg["selection"], taken), cfg["clips"], log)
             return sm.distinct(found, taken, cfg["clips"], limit)
         except (RuntimeError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             if selector == "claude":
@@ -202,6 +212,7 @@ def cmd_generate(args):
         taken = [{"start": c["start_seconds"], "end": c["end_seconds"], "same_source": c["source_sha256"] == sha,
                   "transcript": (read_json(out / f"{c['id']}.json") or read_json(INBOX / f"{c['id']}.json") or {}).get("transcript", "")}
                  for c in known]
+        taken += sibling_clips(out, args.episode_id)
         chosen = choose(tr.sentences(words), taken, cfg, args.selector, log)
         stages["selection_seconds"] = round(time.monotonic() - at, 1)
         number = max([c["number"] for c in known if c["episode_id"] == args.episode_id], default=0)

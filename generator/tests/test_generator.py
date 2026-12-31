@@ -105,6 +105,16 @@ class Selection(unittest.TestCase):
         self.assertNotIn("ANTHROPIC_API_KEY", seen)
 
 
+    def test_other_file_of_same_episode_counts_as_taken(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("EP001A", "EP002", "EP0010"):
+                folder = Path(d) / name
+                folder.mkdir()
+                (folder / "manifest.json").write_text(json.dumps({"clips": [{"metadata": "c.json", "start_seconds": 1, "end_seconds": 30}], "runs": {}}))
+                (folder / "c.json").write_text(json.dumps({"transcript": name}))
+            got = cdk.sibling_clips(Path(d) / "EP001", "EP001")
+        self.assertEqual([(g["transcript"], g["same_source"]) for g in got], [("EP001A", False)])
+
     def test_corrections_keep_time_and_meaning(self):
         got, applied = sm.apply_corrections(words("Tu perdes dinheiro em um estado, compras uma casa."), [
             {"from": "perdes", "to": "pedes"}, {"from": "em um estado", "to": "emprestado"},
