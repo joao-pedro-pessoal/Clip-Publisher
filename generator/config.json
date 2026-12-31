@@ -17,12 +17,23 @@
     "claude_timeout_seconds": 600
   },
   "captions": {
-    "font": "DejaVu Sans",
-    "font_size": 78,
+    "font": "Inter ExtraBold",
+    "font_size": 92,
+    "uppercase": true,
+    "highlight_color": "&H0000E5FF&",
+    "max_words": 4,
     "max_lines": 2,
     "side_margin": 150,
     "bottom_margin": 480,
     "replacements": {}
+  },
+  "title": {
+    "font": "Inter ExtraBold",
+    "font_size": 62,
+    "color": "&H00101010",
+    "box_color": "&H0000D5FF",
+    "side_margin": 110,
+    "top_margin": 210
   },
   "quality": {
     "max_bytes": 99614720,

@@ -58,6 +58,15 @@ Um excerto é outro ficheiro, com tempos próprios: usar outro ID (`EP001A`). As
 
 Sem `claude` disponível, `--selector auto` passa para a heurística. `--selector heuristic` força-a e mantém a transcrição na máquina; com o Claude, o texto do episódio é enviado à Anthropic através do teu login.
 
+## Rever e refazer
+
+Cada clipe leva um título fixo no topo (escondido no split, para não tapar caras) e legendas de até 4 palavras com a palavra dita a cor. Para mudar título, corte ou legendas depois de ver, cria um JSON e repete o comando com `--edits`; só esses clipes são refeitos. Os tempos são em segundos do ficheiro de origem. Um clipe já entregue não se altera.
+
+```json
+{"cdk-EP001-clip01": {"title": "E se a bolsa cair 40%?", "start": 370.4, "end": 396.6,
+  "corrections": [{"from": "drag down", "to": "drawdown"}]}}
+```
+
 ## Repetir sem duplicar
 
 - Mesmo ficheiro e intervalo: nada é refeito. Só se renderiza o que falta, falhou ou foi alterado.
@@ -67,7 +76,7 @@ Sem `claude` disponível, `--selector auto` passa para a heurística. `--selecto
 
 ## Configuração
 
-`config.json`: número e duração dos clipes, modelo do Claude, legendas, `captions.replacements` (correções palavra a palavra, por exemplo nomes próprios) e limites de qualidade.
+`config.json`: número e duração dos clipes, modelo do Claude, legendas e título (letra, cor, posição), `captions.replacements` (correções palavra a palavra, por exemplo nomes próprios) e limites de qualidade.
 
 ## Limitações
 

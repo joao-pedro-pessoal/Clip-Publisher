@@ -178,6 +178,28 @@ class Rendering(unittest.TestCase):
         self.assertIn("Baixo,,0,0,0,,ção", text)
 
 
+    def test_spoken_word_is_highlighted(self):
+        measure = lambda t: len(t) * 40
+        events = render.caption_events(words("Eu não ficava admirado se houvesse, uma queda"), [], measure, 780, 2, 4)
+        self.assertTrue(all(sum(len(l) for l in e["words"]) <= 4 for e in events))
+        frames = [f for e in events for f in render.spoken_frames(e, CFG["captions"])]
+        self.assertEqual(len(frames), 8)
+        self.assertTrue(all(f[2].count(r"{\r}") == 1 for f in frames))
+        self.assertIn(r"HOUVESSE{\r}", frames[5][2])
+        for a, b in zip(frames, frames[1:]):
+            self.assertLessEqual(a[1], b[0] + 1e-9)
+
+    def test_title_is_balanced_and_hidden_in_split(self):
+        self.assertEqual(render.title_lines("Em Tóquio ganha-se menos do que em Lisboa?", len, 40), ["Em Tóquio ganha-se", "menos do que em Lisboa?"])
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "c.ass"
+            render.write_ass(path, [], [{"from": 0, "to": 5, "layout": "speaker"}, {"from": 5, "to": 9, "layout": "split"}],
+                             CFG["captions"], "Olá {mundo}", CFG["title"])
+            rows = [l for l in path.read_text(encoding="utf-8").splitlines() if ",Titulo,," in l]
+        self.assertEqual(len(rows), 1)
+        self.assertIn("0:00:00.00,0:00:05.00,Titulo,,0,0,0,,Olá (mundo)", rows[0])
+
+
 @unittest.skipUnless(shutil.which("ffmpeg"), "sem ffmpeg")
 class Media(unittest.TestCase):
     """Entrega e qualidade com MP4 sintéticos de 26 s."""

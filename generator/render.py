@@ -245,13 +245,13 @@ def wrap(words, measure, width):
     return lines
 
 
-def caption_events(words, cuts, measure, width, max_lines=2):
+def caption_events(words, cuts, measure, width, max_lines=2, max_words=99):
     """Grupos curtos que fecham na pontuação, em pausas e nas mudanças de plano."""
     groups, current = [], []
     for word in words:
         if current:
             crosses = any((current[0]["start"] + current[0]["end"]) / 2 < c <= (word["start"] + word["end"]) / 2 for c in cuts)
-            if (crosses or word["start"] - current[-1]["end"] > 0.7 or current[-1]["word"][-1] in ".?!…"
+            if (crosses or len(current) >= max_words or word["start"] - current[-1]["end"] > 0.7 or current[-1]["word"][-1] in ".?!…"
                     or len(wrap(current + [word], measure, width)) > max_lines):
                 groups.append(current)
                 current = []
@@ -268,8 +268,9 @@ def caption_events(words, cuts, measure, width, max_lines=2):
         middle = lambda w: (w["start"] + w["end"]) / 2
         start = max([group[0]["start"]] + [c for c in cuts if c <= middle(group[0])])
         end = min([end] + [c for c in cuts if middle(group[-1]) < c])
-        events.append({"start": start, "end": max(end, start + 0.1),
-                       "lines": [" ".join(w["word"] for w in line) for line in wrap(group, measure, width)]})
+        lines = wrap(group, measure, width)
+        events.append({"start": start, "end": max(end, start + 0.1), "lines": [" ".join(w["word"] for w in line) for line in lines],
+                       "words": [[(w["word"], w["start"]) for w in line] for line in lines]})
     return events
 
 
@@ -278,7 +279,46 @@ def timestamp(seconds):
     return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 
 
-def write_ass(path, events, parts, cfg):
+def clean(text):
+    return text.replace("\\", "").replace("{", "(").replace("}", ")")
+
+
+def spoken_frames(event, cfg):
+    """Uma legenda por palavra dita, com essa palavra a cor. Vírgulas e pontos finais não se mostram."""
+    if not cfg.get("highlight_color") or not event.get("words"):
+        return [(event["start"], event["end"], r"\N".join(clean(l) for l in event["lines"]))]
+    show = lambda t: re.sub(r"[.,;:]+$", "", clean(t).upper() if cfg.get("uppercase") else clean(t))
+    starts = [at for line in event["words"] for _, at in line]
+    frames = []
+    for i in range(len(starts)):
+        begin = event["start"] if i == 0 else max(event["start"], starts[i])
+        end = event["end"] if i + 1 == len(starts) else min(event["end"], max(event["start"], starts[i + 1]))
+        if end - begin < 0.01:
+            continue
+        n, lines = 0, []
+        for line in event["words"]:
+            row = []
+            for word, _ in line:
+                row.append(f"{{\\c{cfg['highlight_color']}}}{show(word)}{{\\r}}" if n == i else show(word))
+                n += 1
+            lines.append(" ".join(row))
+        frames.append((begin, end, r"\N".join(lines)))
+    return frames
+
+
+def title_lines(title, measure, width):
+    """Parte o título em linhas equilibradas, sem uma palavra sozinha no fim."""
+    words = [{"word": w} for w in title.split()]
+    best = wrap(words, measure, width)
+    for narrower in range(int(width), int(width * 0.4), -max(1, int(width) // 100)):
+        lines = wrap(words, measure, narrower)
+        if len(lines) > len(best) or any(measure(" ".join(w["word"] for w in l)) > narrower for l in lines):
+            break
+        best = lines
+    return [" ".join(w["word"] for w in line) for line in best]
+
+
+def write_ass(path, events, parts, cfg, title=None, title_cfg=None):
     def style(name, alignment, margin):
         return (f"Style: {name},{cfg['font']},{cfg['font_size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,"
                 f"100,100,0,0,1,5,1,{alignment},{cfg['side_margin']},{cfg['side_margin']},{margin},1")
@@ -288,15 +328,22 @@ def write_ass(path, events, parts, cfg):
         part = next((p for p in parts if p["from"] <= middle < p["to"]), parts[-1])
         # Em split as legendas ficam na costura; em baixo tapariam a segunda cara.
         name = "Costura" if part["layout"] == "split" else "Baixo"
-        text = r"\N".join(l.replace("\\", "").replace("{", "(").replace("}", ")") for l in e["lines"])
-        rows.append(f"Dialogue: 0,{timestamp(e['start'])},{timestamp(e['end'])},{name},,0,0,0,,{text}")
+        rows += [f"Dialogue: 0,{timestamp(a)},{timestamp(b)},{name},,0,0,0,,{text}" for a, b, text in spoken_frames(e, cfg)]
+    styles = [style("Baixo", 2, cfg["bottom_margin"]), style("Costura", 5, 0)]
+    if title:
+        styles.append(f"Style: Titulo,{title_cfg['font']},{title_cfg['font_size']},{title_cfg['color']},{title_cfg['color']},{title_cfg['box_color']},"
+                      f"{title_cfg['box_color']},-1,0,0,0,100,100,0,0,3,16,0,8,{title_cfg['side_margin']},{title_cfg['side_margin']},{title_cfg['top_margin']},1")
+        lines = title_lines(title, font(title_cfg["font"], title_cfg["font_size"]).getlength, W - 2 * title_cfg["side_margin"])
+        # No split o título taparia a cara de cima.
+        rows += [f"Dialogue: 1,{timestamp(p['from'])},{timestamp(p['to'])},Titulo,,0,0,0,," + r"\N".join(map(clean, lines))
+                 for p in parts if p["layout"] != "split"]
     path.write_text("\n".join([
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2",
         "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding",
-        style("Baixo", 2, cfg["bottom_margin"]), style("Costura", 5, 0), "", "[Events]",
+        *styles, "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text", *rows, ""]), encoding="utf-8")
 
 
@@ -306,7 +353,7 @@ def measure_loudness(cmd_input, target):
     return json.loads(log[log.rindex("{"):log.rindex("}") + 1])
 
 
-def render(video, clip, words, out, cache, work, cfg, test_media=False):
+def render(video, clip, words, out, cache, work, cfg, test_media=False, title=None):
     """Escreve `out` e devolve como foi enquadrado."""
     work.mkdir(parents=True, exist_ok=True)
     source = probe(video)
@@ -330,9 +377,10 @@ def render(video, clip, words, out, cache, work, cfg, test_media=False):
     replace = caption_cfg["replacements"]
     local = [{"word": replace.get(w["word"], w["word"]), "start": max(0.0, w["start"] - start), "end": min(duration, w["end"] - start)}
              for w in words if start <= (w["start"] + w["end"]) / 2 < end]
-    events = caption_events(local, [p["from"] for p in parts[1:]], typeface.getlength,
-                            W - 2 * caption_cfg["side_margin"], caption_cfg["max_lines"])
-    write_ass(work / "captions.ass", events, parts, caption_cfg)
+    measure = (lambda text: typeface.getlength(text.upper())) if caption_cfg.get("uppercase") else typeface.getlength
+    events = caption_events(local, [p["from"] for p in parts[1:]], measure,
+                            W - 2 * caption_cfg["side_margin"], caption_cfg["max_lines"], caption_cfg.get("max_words", 99))
+    write_ass(work / "captions.ass", events, parts, caption_cfg, title, cfg.get("title"))
 
     # Número exato de frames por parte: o áudio é contínuo e a imagem não pode derivar.
     graph = "".join(f"[{i}:v]fps={fps},scale={W}:{H},setsar=1,tpad=stop_mode=clone:stop_duration=1,"

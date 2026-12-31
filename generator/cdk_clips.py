@@ -58,6 +58,28 @@ def clip_name(episode, number, test_media):
     return f"{'test-' if test_media else ''}cdk-{episode}-clip{number:02d}"
 
 
+def apply_edits(edits, manifest, out, words, run):
+    """Título, início, fim e correções decididos na revisão. Só mexe em clipes ainda não entregues."""
+    entries = {c["id"]: c for c in manifest["clips"]}
+    for name, edit in edits.items():
+        entry = entries.get(name)
+        if not entry or entry["run"] != run:
+            die(f"{name} não existe neste episódio/intervalo")
+        if entry["status"] == "delivered":
+            die(f"{name} já foi entregue e não se altera")
+        if set(edit) - {"title", "start", "end", "corrections"}:
+            die(f"{name}: só se pode editar title, start, end e corrections")
+        start, end = edit.get("start", entry["start_seconds"]), edit.get("end", entry["end_seconds"])
+        if not any(start <= (w["start"] + w["end"]) / 2 < end for w in words):
+            die(f"{name}: não há fala entre {start} e {end}")
+        meta = read_json(out / entry["metadata"])
+        meta |= {"start_seconds": start, "end_seconds": end, "start_timecode": timecode(start), "end_timecode": timecode(end),
+                 "title": edit.get("title", meta.get("title", "")),
+                 "caption_corrections": edit.get("corrections", meta.get("caption_corrections", [])), "edited": True}
+        entry |= {"start_seconds": start, "end_seconds": end, "status": "planned"}
+        write_json(out / entry["metadata"], meta)
+
+
 def needs_render(entry, out):
     """Já entregue nunca se refaz; o resto refaz-se se faltar ou tiver mudado."""
     from quality import scan_clips
@@ -154,7 +176,7 @@ def cmd_generate(args):
     mine = [c for c in manifest["clips"] if c["run"] == key]
     pending = [c for c in mine if needs_render(c, out)]
     seen = key in manifest["runs"] or key in delivered["runs"]
-    if seen and not pending and not args.more:
+    if seen and not pending and not args.more and not args.edits:
         log("Nada a fazer: este episódio/intervalo já foi processado. Usa --more para procurar outros momentos.")
         return
     look = args.more or not seen
@@ -168,6 +190,11 @@ def cmd_generate(args):
         tr.save(cached, transcript)
         stages["transcription_seconds"] = round(time.monotonic() - at, 1)
     words = transcript["words"]
+
+    if args.edits:
+        apply_edits(json.loads(args.edits.read_text(encoding="utf-8")), manifest, out, words, key)
+        write_json(manifest_path, manifest)
+        pending = [c for c in mine if needs_render(c, out)]
 
     if look:
         log("A escolher momentos...")
@@ -210,7 +237,7 @@ def cmd_generate(args):
                 "source_sha256": sha, "start_seconds": entry["start_seconds"], "end_seconds": entry["end_seconds"],
                 "start_timecode": timecode(entry["start_seconds"]), "end_timecode": timecode(entry["end_seconds"]),
                 "transcript": clip["transcript"], "transcript_agreement": round(sum(inside) / max(1, len(inside)), 2),
-                "caption_corrections": corrections, "summary": clip["summary"], "selection": {k: clip[k] for k in ("selector", "score", "reason")},
+                "caption_corrections": corrections, "title": clip.get("title", ""), "summary": clip["summary"], "selection": {k: clip[k] for k in ("selector", "score", "reason")},
                 "required_hashtag": cfg["required_hashtag"], "review_required": True})
         manifest["runs"][key] = {"episode_id": args.episode_id, "start_seconds": args.start, "duration_seconds": args.duration}
         write_json(manifest_path, manifest)
@@ -226,7 +253,7 @@ def cmd_generate(args):
             inside = [w for w in words if entry["start_seconds"] <= (w["start"] + w["end"]) / 2 < entry["end_seconds"]]
             captions, _ = sm.apply_corrections(inside, meta.get("caption_corrections", []))
             meta["transcript"] = " ".join(w["word"] for w in captions)
-            framing = render.render(video, entry, captions, final, CACHE, work, cfg, args.test_media)
+            framing = render.render(video, entry, captions, final, CACHE, work, cfg, args.test_media, meta.get("title"))
             result = quality.check(final, meta, framing, cfg)
             entry["status"] = "rejected" if result["errors"] else "ready"
         except (RuntimeError, OSError) as exc:
@@ -323,6 +350,7 @@ def main():
     g.add_argument("--duration", type=float, help="duração do excerto, em segundos (ex.: 720)")
     g.add_argument("--selector", choices=("auto", "claude", "heuristic"), default="auto")
     g.add_argument("--more", action="store_true", help="procura mais momentos num episódio já processado")
+    g.add_argument("--edits", type=Path, help="JSON com title, start, end e corrections por clipe, para refazer depois da revisão")
     g.add_argument("--test-media", action="store_true", help="ficheiro sintético; nunca pode ser entregue")
     g.add_argument("--out", type=Path)
     g.add_argument("--config", type=Path, default=HERE / "config.json")
