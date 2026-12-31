@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166A-clip03",
+  "test_media": false,
+  "episode_id": "EP166A",
+  "source_sha256": "9fb93f1856c19404685a8ec35f10c5d1497cc1f42628196901c9d66c461517f2",
+  "start_seconds": 370.4,
+  "end_seconds": 396.62,
+  "start_timecode": "00:06:10.400",
+  "end_timecode": "00:06:36.620",
+  "transcript": "Eu não ficava admirado se houvesse um drawdown de 40% dos mercados. Eu compro hoje, eu invisto hoje numa ação e digo assim, Miguel Estás preparado para perder 40% ainda nesta ação e comprar este preço? Só se aceitar isso é que eu compro. Eu não sei o que vai acontecer. Até pode não acontecer nada, porque depois há questões de inflação que mudam muito. Sim, mas tens um Olhando o que tu estás a dizer, eu concordo.",
+  "transcript_agreement": 0.89,
+  "caption_corrections": [
+    {
+      "from": "drag down",
+      "to": "drawdown"
+    },
+    {
+      "from": "em que compraste preço",
+      "to": "e comprar este preço"
+    }
+  ],
+  "summary": "Um dos intervenientes avisa que, com toda a gente alavancada, não ficaria admirado com uma queda de 40% nos mercados e que só compra uma ação se aceitar essa perda. Ressalva que não sabe o que vai acontecer e que pode até não acontecer nada.",
+  "selection": {
+    "selector": "claude",
+    "score": 78,
+    "reason": "Opinião forte com um número que prende e um conselho prático sobre risco, mantendo a ressalva do próprio."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166A-clip03.mp4",
+  "sha256": "ab38a5686ae6c5ae321b62b996ab34fbae9bf294809769160e4224101e8db163",
+  "duration_seconds": 26.24,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 22.16,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 22.16,
+      "to": 26.24,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.11,
+      "true_peak_db": -1.34,
+      "framed_share": 1.0,
+      "size_bytes": 9308728,
+      "fps": 25.0,
+      "duration_seconds": 26.24
+    }
+  },
+  "status": "delivered",
+  "title": "E se a bolsa cair 40%?",
+  "edited": true
+}
