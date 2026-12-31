@@ -53,6 +53,11 @@ def check(path, clip, framing, cfg):
         errors.append(f"transcrição pouco fiável ({agreement:.2f})")
     elif agreement < 0.8:
         notes.append(f"rever legendas: concordância da transcrição {agreement:.2f}")
+    visible, share = any(p["people"] for p in framing["parts"]), framing.get("framed_share", 1.0)
+    if visible and share < q["min_framed_share"]:
+        errors.append(f"enquadramento: só se vê uma cara em {share:.0%} do clipe")
+    elif visible and share < 0.95:
+        notes.append(f"confirmar enquadramento: cara visível em {share:.0%} do clipe")
     for part in framing["parts"]:
         where = f"{part['from']:.1f}-{part['to']:.1f}s"
         if part["people"] == 0:
@@ -62,5 +67,5 @@ def check(path, clip, framing, cfg):
         elif part["people"] > 2:
             notes.append(f"{where}: mais de duas pessoas, o split mostra só duas")
     return {"errors": errors, "notes": notes,
-            "metrics": {"lufs": lufs, "true_peak_db": peak, "size_bytes": path.stat().st_size,
+            "metrics": {"lufs": lufs, "true_peak_db": peak, "framed_share": share, "size_bytes": path.stat().st_size,
                         "fps": round(float(info["fps"]), 3), "duration_seconds": round(duration, 3)}}

@@ -31,6 +31,7 @@
     "lufs_tolerance": 2.5,
     "max_true_peak_db": -0.5,
     "max_silence_seconds": 2.5,
-    "min_transcript_agreement": 0.6
+    "min_transcript_agreement": 0.6,
+    "min_framed_share": 0.85
   }
 }

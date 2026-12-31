@@ -110,17 +110,30 @@ class Rendering(unittest.TestCase):
         self.assertEqual(render.count_people(None), 0)
 
     def test_short_shots_are_absorbed(self):
-        shots = [{"start": 0, "end": 5, "people": 2}, {"start": 5, "end": 5.4, "people": 1}, {"start": 5.4, "end": 9, "people": 2},
+        shots = [{"start": 0, "end": 5, "people": 2}, {"start": 5, "end": 5.2, "people": 1}, {"start": 5.2, "end": 9, "people": 2},
                  {"start": 9, "end": 15, "people": 1}]
         self.assertEqual([(p["start"], p["end"], p["people"]) for p in render.merge_shots(shots)], [(0, 9, 2), (9, 15, 1)])
 
+    def test_brief_two_shot_is_not_absorbed(self):
+        shots = [{"start": 0, "end": 25.2, "people": 1}, {"start": 25.2, "end": 26.1, "people": 2}]
+        self.assertEqual(render.merge_shots(shots), shots)
+
     def test_shot_changes_found_without_scene_detection(self):
-        samples = [(i * 0.4, n) for i, n in enumerate([1, 1, 0, 1, 1, 2, 2, 2, 2])]  # o 0 é falha do detetor
+        samples = [(i * 0.4, n, 0.5) for i, n in enumerate([1, 1, 0, 1, 1, 2, 2, 2, 2])]  # o 0 é falha do detetor
         changes = [(i * 0.04, 3.0 if i == 45 else 0.5) for i in range(90)]
         shots = render.shots_from_samples(samples, changes, 0.0, 3.6, 0.02)
         self.assertEqual([s["people"] for s in shots], [1, 2])
         self.assertAlmostEqual(shots[0]["end"], 1.78)
         self.assertEqual(shots[1]["start"], shots[0]["end"])
+
+    def test_cut_between_two_closeups(self):
+        samples = [(i * 0.4, 1, 0.45 if i < 5 else 0.55) for i in range(9)]
+        cut = [(i * 0.04, 9.0 if i == 45 else 0.5) for i in range(90)]
+        moving = [(i * 0.04, 0.5) for i in range(90)]
+        parts = render.merge_shots(render.shots_from_samples(samples, cut, 0.0, 3.6, 0.02))
+        self.assertEqual([round(p["start"], 2) for p in parts], [0.0, 1.78])
+        # A pessoa mexeu-se, mas não houve corte: continua a ser um plano.
+        self.assertEqual(len(render.shots_from_samples(samples, moving, 0.0, 3.6, 0.02)), 1)
 
     def test_captions_fit_never_overlap_and_break_at_cuts(self):
         measure = lambda t: len(t) * 40
@@ -183,6 +196,8 @@ class Media(unittest.TestCase):
         framing = {"parts": [{"from": 0, "to": 26, "people": 2, "layout": "split"}]}
         good = quality.check(self.good, {}, framing, CFG)
         self.assertEqual([e for e in good["errors"] if "LUFS" not in e and "dBTP" not in e], [])
+        off = quality.check(self.good, {}, framing | {"framed_share": 0.3}, CFG)["errors"]
+        self.assertTrue(any("enquadramento" in e for e in off))
         bad = quality.check(self.silent, {"transcript_agreement": 0.3}, framing, CFG)["errors"]
         self.assertTrue(any("silêncio" in e for e in bad) and any("transcrição" in e for e in bad))
 

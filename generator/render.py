@@ -65,7 +65,9 @@ def plan_parts(video, start, end, fps, detector_model, every=0.4):
             image = cv2.resize(image, None, fx=scale, fy=scale)
             if detector is None:
                 detector = cv2.FaceDetectorYN.create(str(detector_model), "", (image.shape[1], image.shape[0]), 0.6)
-            samples.append((at, count_people(detector.detect(image)[1])))
+            faces = detector.detect(image)[1]
+            main_face = max(faces, key=lambda f: f[2]) if faces is not None else None
+            samples.append((at, count_people(faces), None if main_face is None else (main_face[0] + main_face[2] / 2) / image.shape[1]))
     capture.release()
     if not samples:
         raise RuntimeError("não foi possível ler a imagem do intervalo")
@@ -74,18 +76,24 @@ def plan_parts(video, start, end, fps, detector_model, every=0.4):
 
 def shots_from_samples(samples, changes, start, end, half_frame):
     """Um plano novo começa no frame que mais mudou entre duas contagens diferentes."""
-    counts = [c for _, c in samples]
+    counts = [s[1] for s in samples]
+    usual = sorted(c for _, c in changes)[len(changes) // 2]
     # Uma falha isolada do detetor não é uma mudança de plano.
     smooth = [sorted(counts[max(0, i - 1):i + 2])[1] if 0 < i < len(counts) - 1 else c for i, c in enumerate(counts)]
     shots = [{"start": start, "end": end, "people": smooth[0]}]
     for i in range(1, len(smooth)):
-        if min(smooth[i], 2) == min(smooth[i - 1], 2):
+        window = [c for c in changes if samples[i - 1][0] < c[0] <= samples[i][0]]
+        at, size = max(window, key=lambda c: c[1])
+        same = min(smooth[i], 2) == min(smooth[i - 1], 2)
+        # Corte entre dois planos fechados: a cara salta de sítio e a imagem muda de repente.
+        x0, x1 = samples[i - 1][2], samples[i][2]
+        jump = (counts[i] == counts[i - 1] == 1 and abs(x1 - x0) > 0.03 and size > max(3.0, 6 * usual))
+        if same and not jump:
             shots[-1]["people"] = max(shots[-1]["people"], smooth[i])
             continue
-        window = [c for c in changes if samples[i - 1][0] < c[0] <= samples[i][0]]
-        cut = max(window, key=lambda c: c[1])[0] - half_frame
+        cut = at - half_frame
         shots[-1]["end"] = cut
-        shots.append({"start": cut, "end": end, "people": smooth[i]})
+        shots.append({"start": cut, "end": end, "people": smooth[i], "jump": jump})
     return shots
 
 
@@ -117,10 +125,33 @@ def trim_edges(video, start, end, first_word, last_word, fps):
     return (max(opening) if opening else start), (min(closing) if closing else end)
 
 
-def merge_shots(shots, min_part=1.0):
+def framed_share(path, detector_model, every=0.5):
+    """Parte do vídeo final em que se vê uma cara inteira dentro da imagem."""
+    import cv2
+    capture, detector, good, total, due = cv2.VideoCapture(str(path)), None, 0, 0, 0.0
+    while True:
+        ok, image = capture.read()
+        if not ok:
+            break
+        at = capture.get(cv2.CAP_PROP_POS_MSEC) / 1000
+        if at < due:
+            continue
+        due = at + every
+        image = cv2.resize(image, (W // 2, H // 2))
+        if detector is None:
+            detector = cv2.FaceDetectorYN.create(str(detector_model), "", (W // 2, H // 2), 0.6)
+        faces = detector.detect(image)[1]
+        total += 1
+        good += any(0.15 <= (f[0] + f[2] / 2) / (W // 2) <= 0.85 for f in (faces if faces is not None else ()))
+    capture.release()
+    return good / max(1, total)
+
+
+def merge_shots(shots, min_part=0.4):
+    # Absorver um plano com outro número de pessoas desvia o seguimento do clipe inteiro: só falhas mínimas.
     parts = []
     for shot in shots:
-        same = parts and min(parts[-1]["people"], 2) == min(shot["people"], 2)
+        same = parts and not shot.get("jump") and min(parts[-1]["people"], 2) == min(shot["people"], 2)
         if parts and (same or shot["end"] - shot["start"] < min_part or parts[-1]["end"] - parts[-1]["start"] < min_part):
             if not same and parts[-1]["end"] - parts[-1]["start"] < shot["end"] - shot["start"]:
                 parts[-1]["people"] = shot["people"]
@@ -283,4 +314,4 @@ def render(video, clip, words, out, cache, work, cfg, test_media=False):
     run(cmd, cwd=work)
     return {"parts": [{"from": round(p["from"], 2), "to": round(p["to"], 2), "people": p["people"], "layout": p["layout"]}
                       for p in parts],
-            "captions": events, "source_input_lufs": m["input_i"]}
+            "framed_share": round(framed_share(out, model), 2), "captions": events, "source_input_lufs": m["input_i"]}
