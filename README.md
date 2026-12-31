@@ -6,6 +6,10 @@ Projeto independente para receber clipes finais e publicar vídeos verticais. Pr
 
 Coloca o MP4 final em `clips/inbox/`, com nome único (ex.: `2026-12-27-001.mp4`), e faz commit em main. Usa apenas vídeos e áudio que estás autorizado a publicar. Preferência: 1080×1920, H.264/AAC e menos de 100 MiB. O upload web do GitHub tem o limite de 25 MiB por ficheiro; ficheiros maiores podem exigir Git ou outro armazenamento autorizado.
 
+## Gerar clipes
+
+`generator/` cria clipes verticais a partir de um episódio autorizado e entrega-os nesta inbox depois de revisão. Ver [generator/README.md](generator/README.md). Não publica.
+
 ## Processo
 
 GitHub → identificação por hash → validação do vídeo → títulos/hashtags de acordo com regras do projeto → revisão → serviço de publicação → confirmação por URL pública.

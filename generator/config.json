@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "required_hashtag": "#cdkclips",
+  "language": "pt",
+  "clips": {
+    "max_per_run": 5,
+    "min_seconds": 25,
+    "max_seconds": 60,
+    "context_max_seconds": 90,
+    "max_overlap": 0.2,
+    "max_text_similarity": 0.5,
+    "pad_start_seconds": 0.12,
+    "pad_end_seconds": 0.35
+  },
+  "selection": {
+    "claude_model": "sonnet",
+    "claude_timeout_seconds": 600
+  },
+  "captions": {
+    "font": "DejaVu Sans",
+    "font_size": 78,
+    "max_lines": 2,
+    "side_margin": 150,
+    "bottom_margin": 480,
+    "replacements": {}
+  },
+  "quality": {
+    "max_bytes": 99614720,
+    "min_source_height": 720,
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.5,
+    "max_true_peak_db": -0.5,
+    "max_silence_seconds": 2.5,
+    "min_transcript_agreement": 0.6
+  }
+}
