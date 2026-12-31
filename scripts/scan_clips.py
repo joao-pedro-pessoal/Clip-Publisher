@@ -22,7 +22,8 @@ def inspect(path):
         return None, ["ffprobe_unavailable"]
     try:
         raw = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_streams", "-show_format",
+            ["ffprobe", "-v", "error", "-protocol_whitelist", "file",
+             "-f", "mov", "-show_streams", "-show_format",
              "-of", "json", str(path.resolve())],
             capture_output=True, text=True, timeout=30, check=True
         ).stdout
