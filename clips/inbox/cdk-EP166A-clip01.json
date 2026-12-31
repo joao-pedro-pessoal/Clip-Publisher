@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166A-clip01",
+  "test_media": false,
+  "episode_id": "EP166A",
+  "source_sha256": "9fb93f1856c19404685a8ec35f10c5d1497cc1f42628196901c9d66c461517f2",
+  "start_seconds": 127.2,
+  "end_seconds": 167.8,
+  "start_timecode": "00:02:07.200",
+  "end_timecode": "00:02:47.800",
+  "transcript": "uma pessoa em Tóquio, neste momento, ganha menos que um gajo em Lisboa. Pronto, em euros. Sim, convertido. Convertido em dólares ou em euros, whatever. Ou seja, que é uma coisa incrível. Mas é preciso perceber que o Japão tomou decisões dessas, mas ao mesmo tempo o governo japonês está extremamente investido e os japoneses estão extremamente investidos offshore. Ou seja, o que aconteceu, eles beneficiaram muito. Eles foram o único país que conseguiu terciarizar a sua indústria. Ou seja, por causa de problemas de mão de obra. Já começaram a fazer isso há 35 anos. Eu estou a falar do Fundo Soberano japonês. Está exposto ao estrangeiro. E os japoneses estão maioritariamente expostos cá fora.",
+  "transcript_agreement": 0.91,
+  "caption_corrections": [
+    {
+      "from": "tercializar",
+      "to": "terciarizar"
+    }
+  ],
+  "summary": "Um dos intervenientes diz que achava que o euro teria de fazer como o Japão, que desvalorizou o iene em 50%, ao ponto de se ganhar hoje menos em Tóquio do que em Lisboa. Ressalva que o Japão beneficiou por o Estado e os japoneses estarem muito investidos no estrangeiro.",
+  "selection": {
+    "selector": "claude",
+    "score": 83,
+    "reason": "Abre com uma tese forte e tem uma comparação surpreendente entre Tóquio e Lisboa, que qualquer pessoa entende. Inclui a ressalva que explica porque resultou no Japão."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166A-clip01.mp4",
+  "sha256": "6c4562b8c3adf6cda08c528a732ef3dee02940d4c7a4d71d28a5062377bcb0f2",
+  "duration_seconds": 40.6,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 12.2,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 12.2,
+      "to": 25.6,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 25.6,
+      "to": 37.72,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 37.72,
+      "to": 40.6,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.18,
+      "true_peak_db": -1.32,
+      "framed_share": 1.0,
+      "size_bytes": 16351216,
+      "fps": 25.0,
+      "duration_seconds": 40.6
+    }
+  },
+  "status": "delivered",
+  "title": "Em Tóquio ganha-se menos do que em Lisboa?",
+  "edited": true
+}

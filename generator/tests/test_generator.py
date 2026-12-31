@@ -46,6 +46,7 @@ class Transcription(unittest.TestCase):
         self.assertLessEqual(clock[1]["end"], got[2]["start"] + 0.01)
         self.assertAlmostEqual(agreement, 0.8)
         self.assertEqual(tr.align("", clock, 5, 8), ([], 0.0))
+        self.assertEqual([w["word"] for w in tr.align("Eu paguei... trezentos", clock, 5, 8)[0]], ["Eu", "paguei", "trezentos"])
 
     def test_word_in_silence_moves_to_speech_onset(self):
         early = [{"word": "Olá", "start": 1.8, "end": 2.3}, {"word": "bem", "start": 2.4, "end": 2.6}]
@@ -104,10 +105,41 @@ class Selection(unittest.TestCase):
         self.assertNotIn("ANTHROPIC_API_KEY", seen)
 
 
+    def test_other_file_of_same_episode_counts_as_taken(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("EP001A", "EP002", "EP0010"):
+                folder = Path(d) / name
+                folder.mkdir()
+                (folder / "manifest.json").write_text(json.dumps({"clips": [{"metadata": "c.json", "start_seconds": 1, "end_seconds": 30}], "runs": {}}))
+                (folder / "c.json").write_text(json.dumps({"transcript": name}))
+            got = cdk.sibling_clips(Path(d) / "EP001", "EP001")
+        self.assertEqual([(g["transcript"], g["same_source"]) for g in got], [("EP001A", False)])
+
+    def test_corrections_keep_time_and_meaning(self):
+        got, applied = sm.apply_corrections(words("Tu perdes dinheiro em um estado, compras uma casa."), [
+            {"from": "perdes", "to": "pedes"}, {"from": "em um estado", "to": "emprestado"},
+            {"from": "compras uma casa", "to": "vendes tudo já"}, {"from": "não existe", "to": "não insiste"}])
+        self.assertEqual(" ".join(w["word"] for w in got), "Tu pedes dinheiro emprestado, compras uma casa.")
+        self.assertEqual(len(applied), 2)
+        self.assertAlmostEqual(got[3]["start"], 1.2)
+        self.assertAlmostEqual(got[3]["end"], 2.3)
+
+    def test_opener_is_skipped(self):
+        text = "Portanto, agora, as pessoas compram casas para depois arrendar a outros."
+        self.assertEqual(sm.skip_opener(words(text))[0]["word"], "as")
+        self.assertEqual(sm.skip_opener(words("Mas as pessoas compram casas para depois arrendar."))[0]["word"], "Mas")
+
+
 class Rendering(unittest.TestCase):
     def test_people_ignores_small_faces(self):
         self.assertEqual(render.count_people([(0, 0, 300), (0, 0, 250), (0, 0, 40)]), 2)
         self.assertEqual(render.count_people(None), 0)
+
+    def test_seats_ignore_statues(self):
+        left, right, statue = (0.06, 0.3, 0.33, 0.1), (0.058, 0.73, 0.33, 0.1), (0.03, 0.42, 0.08, 0.05)
+        seats = render.find_seats([sorted([statue, right, left], reverse=True)] * 5)
+        self.assertEqual([s[0] for s in seats], [0.3, 0.73])
+        self.assertIsNone(render.find_seats([[left, statue]] * 5 + [[]]))
 
     def test_short_shots_are_absorbed(self):
         shots = [{"start": 0, "end": 5, "people": 2}, {"start": 5, "end": 5.2, "people": 1}, {"start": 5.2, "end": 9, "people": 2},
@@ -154,6 +186,28 @@ class Rendering(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
         self.assertIn("0:00:01.00,0:00:02.00,Costura,,0,0,0,,a(b)c", text)
         self.assertIn("Baixo,,0,0,0,,ção", text)
+
+
+    def test_spoken_word_is_highlighted(self):
+        measure = lambda t: len(t) * 40
+        events = render.caption_events(words("Eu não ficava admirado se houvesse, uma queda"), [], measure, 780, 2, 4)
+        self.assertTrue(all(sum(len(l) for l in e["words"]) <= 4 for e in events))
+        frames = [f for e in events for f in render.spoken_frames(e, CFG["captions"])]
+        self.assertEqual(len(frames), 8)
+        self.assertTrue(all(f[2].count(r"{\r}") == 1 for f in frames))
+        self.assertIn(r"HOUVESSE{\r}", frames[5][2])
+        for a, b in zip(frames, frames[1:]):
+            self.assertLessEqual(a[1], b[0] + 1e-9)
+
+    def test_title_is_balanced_and_hidden_in_split(self):
+        self.assertEqual(render.title_lines("Em Tóquio ganha-se menos do que em Lisboa?", len, 40), ["Em Tóquio ganha-se", "menos do que em Lisboa?"])
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "c.ass"
+            render.write_ass(path, [], [{"from": 0, "to": 5, "layout": "speaker"}, {"from": 5, "to": 9, "layout": "split"}],
+                             CFG["captions"], "Olá {mundo}", CFG["title"])
+            rows = [l for l in path.read_text(encoding="utf-8").splitlines() if ",Titulo,," in l]
+        self.assertEqual(len(rows), 1)
+        self.assertIn("0:00:00.00,0:00:05.00,Titulo,,0,0,0,,Olá (mundo)", rows[0])
 
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "sem ffmpeg")

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166A-clip04",
+  "test_media": false,
+  "episode_id": "EP166A",
+  "source_sha256": "9fb93f1856c19404685a8ec35f10c5d1497cc1f42628196901c9d66c461517f2",
+  "start_seconds": 633.44,
+  "end_seconds": 668.62,
+  "start_timecode": "00:10:33.440",
+  "end_timecode": "00:11:08.620",
+  "transcript": "Tu pedes dinheiro emprestado ao banco, compras uma casa e arrendas. E a tua renda, se for superior ao custo de capital do banco, isto é um carry trade. É uma boa explicação. Não é? Isto é um carry trade. Ou seja, anda toda a gente a fazer carry trade, mas ninguém lhe chama carry trade. Pronto. Aqui isto é feito a uma escala global. Porquê? Porque o Japão é uma economia aberta. Significa que não há restrições de capital. Qualquer pessoa pode pedir um empréstimo no Japão e investir no outro lado do mundo. Certo? Portanto, o que aconteceu foi que quando toda a gente faz a mesma coisa, tu tens o iene a desvalorizar, com consequências políticas no Japão, como tu mencionaste há bocado, e tens estes inflows a entrar noutra parte do mundo.",
+  "transcript_agreement": 0.88,
+  "caption_corrections": [
+    {
+      "from": "perdes dinheiro investido",
+      "to": "pedes dinheiro emprestado"
+    },
+    {
+      "from": "superior de capital",
+      "to": "superior ao custo de capital"
+    },
+    {
+      "from": "encréstimo",
+      "to": "empréstimo"
+    },
+    {
+      "from": "fala da mesma coisa",
+      "to": "faz a mesma coisa"
+    },
+    {
+      "from": "Yen",
+      "to": "iene"
+    }
+  ],
+  "summary": "Explica o carry trade: pedir dinheiro onde os juros são baixos, como no Japão, e investir em ativos com maior retorno esperado. Dá o exemplo de pedir dinheiro ao banco para comprar uma casa e arrendá-la.",
+  "selection": {
+    "selector": "claude",
+    "score": 72,
+    "reason": "Explicação acessível de um conceito financeiro, com um exemplo do dia a dia e um remate claro."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166A-clip04.mp4",
+  "sha256": "ae13a97d809ab675fe60fce3300360f4fb83707b70489bf1a5408c8e5fdae11a",
+  "duration_seconds": 35.16,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 35.16,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.19,
+      "true_peak_db": -1.35,
+      "framed_share": 1.0,
+      "size_bytes": 14213170,
+      "fps": 25.0,
+      "duration_seconds": 35.16
+    }
+  },
+  "status": "delivered",
+  "title": "Compraste casa com crédito? Fazes isto sem saber",
+  "edited": true
+}

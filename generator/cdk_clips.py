@@ -58,6 +58,39 @@ def clip_name(episode, number, test_media):
     return f"{'test-' if test_media else ''}cdk-{episode}-clip{number:02d}"
 
 
+def apply_edits(edits, manifest, out, words, run):
+    """Título, início, fim e correções decididos na revisão. Só mexe em clipes ainda não entregues."""
+    entries = {c["id"]: c for c in manifest["clips"]}
+    for name, edit in edits.items():
+        entry = entries.get(name)
+        if not entry or entry["run"] != run:
+            die(f"{name} não existe neste episódio/intervalo")
+        if entry["status"] == "delivered":
+            die(f"{name} já foi entregue e não se altera")
+        if set(edit) - {"title", "start", "end", "corrections"}:
+            die(f"{name}: só se pode editar title, start, end e corrections")
+        start, end = edit.get("start", entry["start_seconds"]), edit.get("end", entry["end_seconds"])
+        if not any(start <= (w["start"] + w["end"]) / 2 < end for w in words):
+            die(f"{name}: não há fala entre {start} e {end}")
+        meta = read_json(out / entry["metadata"])
+        meta |= {"start_seconds": start, "end_seconds": end, "start_timecode": timecode(start), "end_timecode": timecode(end),
+                 "title": edit.get("title", meta.get("title", "")),
+                 "caption_corrections": edit.get("corrections", meta.get("caption_corrections", [])), "edited": True}
+        entry |= {"start_seconds": start, "end_seconds": end, "status": "planned"}
+        write_json(out / entry["metadata"], meta)
+
+
+def sibling_clips(out, episode):
+    """Clipes já feitos a partir de outro ficheiro do mesmo episódio (EP001 e EP001A): contam para não repetir."""
+    base, found = re.match(r"EP\d+", episode).group(), []
+    for folder in out.parent.glob(f"{base}*"):
+        if folder != out and re.fullmatch(base + "[A-Z]?", folder.name):
+            for entry in read_json(folder / "manifest.json", empty_manifest())["clips"]:
+                text = (read_json(folder / entry["metadata"]) or {}).get("transcript", "")
+                found.append({"start": entry["start_seconds"], "end": entry["end_seconds"], "same_source": False, "transcript": text})
+    return found
+
+
 def needs_render(entry, out):
     """Já entregue nunca se refaz; o resto refaz-se se faltar ou tiver mudado."""
     from quality import scan_clips
@@ -98,8 +131,7 @@ def choose(sents, taken, cfg, selector, log):
     limit = cfg["clips"]["max_per_run"]
     if selector in ("auto", "claude"):
         try:
-            same = [t for t in taken if t["same_source"]]
-            found = sm.from_claude(sents, sm.ask_claude(sents, cfg["clips"], cfg["selection"], same), cfg["clips"], log)
+            found = sm.from_claude(sents, sm.ask_claude(sents, cfg["clips"], cfg["selection"], taken), cfg["clips"], log)
             return sm.distinct(found, taken, cfg["clips"], limit)
         except (RuntimeError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             if selector == "claude":
@@ -113,6 +145,7 @@ def cmd_generate(args):
         os.execv(str(VENV), [str(VENV), *sys.argv])
     import quality
     import render
+    import select_moments as sm
     import transcribe as tr
 
     if not args.authorized:
@@ -153,7 +186,7 @@ def cmd_generate(args):
     mine = [c for c in manifest["clips"] if c["run"] == key]
     pending = [c for c in mine if needs_render(c, out)]
     seen = key in manifest["runs"] or key in delivered["runs"]
-    if seen and not pending and not args.more:
+    if seen and not pending and not args.more and not args.edits:
         log("Nada a fazer: este episódio/intervalo já foi processado. Usa --more para procurar outros momentos.")
         return
     look = args.more or not seen
@@ -168,17 +201,32 @@ def cmd_generate(args):
         stages["transcription_seconds"] = round(time.monotonic() - at, 1)
     words = transcript["words"]
 
+    if args.edits:
+        apply_edits(json.loads(args.edits.read_text(encoding="utf-8")), manifest, out, words, key)
+        write_json(manifest_path, manifest)
+        pending = [c for c in mine if needs_render(c, out)]
+
     if look:
         log("A escolher momentos...")
         at = time.monotonic()
         taken = [{"start": c["start_seconds"], "end": c["end_seconds"], "same_source": c["source_sha256"] == sha,
                   "transcript": (read_json(out / f"{c['id']}.json") or read_json(INBOX / f"{c['id']}.json") or {}).get("transcript", "")}
                  for c in known]
+        taken += sibling_clips(out, args.episode_id)
         chosen = choose(tr.sentences(words), taken, cfg, args.selector, log)
         stages["selection_seconds"] = round(time.monotonic() - at, 1)
         number = max([c["number"] for c in known if c["episode_id"] == args.episode_id], default=0)
         limit = min(source["duration"], args.start + args.duration if args.duration else source["duration"])
         for clip in chosen:
+            spoken = sm.skip_opener([w for w in words if clip["start"] <= w["start"] and w["end"] <= clip["end"]])
+            corrections = []
+            if clip["selector"] == "claude":
+                second = " ".join(b.get("second_opinion", "") for b in transcript["blocks"] if b["start"] < clip["end"] and b["end"] > clip["start"])
+                try:
+                    corrections = sm.review_captions(spoken, second, cfg["selection"])
+                except (RuntimeError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
+                    log(f"  legendas por rever: {exc}")
+            clip |= {"start": spoken[0]["start"], "transcript": " ".join(w["word"] for w in sm.apply_corrections(spoken, corrections)[0])}
             number += 1
             name = clip_name(args.episode_id, number, args.test_media)
             before = max([w["end"] for w in words if w["end"] <= clip["start"]], default=0.0)
@@ -200,7 +248,7 @@ def cmd_generate(args):
                 "source_sha256": sha, "start_seconds": entry["start_seconds"], "end_seconds": entry["end_seconds"],
                 "start_timecode": timecode(entry["start_seconds"]), "end_timecode": timecode(entry["end_seconds"]),
                 "transcript": clip["transcript"], "transcript_agreement": round(sum(inside) / max(1, len(inside)), 2),
-                "summary": clip["summary"], "selection": {k: clip[k] for k in ("selector", "score", "reason")},
+                "caption_corrections": corrections, "title": clip.get("title", ""), "summary": clip["summary"], "selection": {k: clip[k] for k in ("selector", "score", "reason")},
                 "required_hashtag": cfg["required_hashtag"], "review_required": True})
         manifest["runs"][key] = {"episode_id": args.episode_id, "start_seconds": args.start, "duration_seconds": args.duration}
         write_json(manifest_path, manifest)
@@ -213,7 +261,10 @@ def cmd_generate(args):
         shutil.rmtree(work, ignore_errors=True)
         meta = read_json(out / entry["metadata"])
         try:
-            framing = render.render(video, entry, words, final, CACHE, work, cfg, args.test_media)
+            inside = [w for w in words if entry["start_seconds"] <= (w["start"] + w["end"]) / 2 < entry["end_seconds"]]
+            captions, _ = sm.apply_corrections(inside, meta.get("caption_corrections", []))
+            meta["transcript"] = " ".join(w["word"] for w in captions)
+            framing = render.render(video, entry, captions, final, CACHE, work, cfg, args.test_media, meta.get("title"))
             result = quality.check(final, meta, framing, cfg)
             entry["status"] = "rejected" if result["errors"] else "ready"
         except (RuntimeError, OSError) as exc:
@@ -310,6 +361,7 @@ def main():
     g.add_argument("--duration", type=float, help="duração do excerto, em segundos (ex.: 720)")
     g.add_argument("--selector", choices=("auto", "claude", "heuristic"), default="auto")
     g.add_argument("--more", action="store_true", help="procura mais momentos num episódio já processado")
+    g.add_argument("--edits", type=Path, help="JSON com title, start, end e corrections por clipe, para refazer depois da revisão")
     g.add_argument("--test-media", action="store_true", help="ficheiro sintético; nunca pode ser entregue")
     g.add_argument("--out", type=Path)
     g.add_argument("--config", type=Path, default=HERE / "config.json")

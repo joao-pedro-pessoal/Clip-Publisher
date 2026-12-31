@@ -59,6 +59,8 @@ def snap_to_speech(words, speech, reach=0.5):
 def align(text, clock, start, end):
     """Dá às palavras de `text` os tempos de `clock`. Devolve (palavras, concordância)."""
     words = text.split()
+    # As reticências do Whisper marcam hesitações e fins de bloco, não fins de frase.
+    words = [w for w in (re.sub(r"(\.{2,}|…)$", "", w) for w in words) if w]
     # Pontuação solta fica colada à palavra anterior.
     merged = []
     for w in words:
@@ -163,7 +165,8 @@ def transcribe(video, models, start=0.0, duration=None, language="pt", threads=4
         for word in aligned:
             word["agreement"] = round(agreement, 2)
         words += aligned
-        report.append({"start": round(start + a, 2), "end": round(start + b, 2), "agreement": round(agreement, 2)})
+        report.append({"start": round(start + a, 2), "end": round(start + b, 2), "agreement": round(agreement, 2),
+                       "second_opinion": results[1].text.strip()})
         if n % 10 == 0 or n == len(blocks):
             log(f"  transcrição: bloco {n}/{len(blocks)}")
     return {"language": language, "engine": "whisper-large-v3-turbo-int8 + parakeet-tdt-0.6b-v3-int8 (tempos)",
