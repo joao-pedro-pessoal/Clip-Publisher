@@ -46,6 +46,7 @@ class Transcription(unittest.TestCase):
         self.assertLessEqual(clock[1]["end"], got[2]["start"] + 0.01)
         self.assertAlmostEqual(agreement, 0.8)
         self.assertEqual(tr.align("", clock, 5, 8), ([], 0.0))
+        self.assertEqual([w["word"] for w in tr.align("Eu paguei... trezentos", clock, 5, 8)[0]], ["Eu", "paguei", "trezentos"])
 
     def test_word_in_silence_moves_to_speech_onset(self):
         early = [{"word": "Olá", "start": 1.8, "end": 2.3}, {"word": "bem", "start": 2.4, "end": 2.6}]
@@ -104,10 +105,31 @@ class Selection(unittest.TestCase):
         self.assertNotIn("ANTHROPIC_API_KEY", seen)
 
 
+    def test_corrections_keep_time_and_meaning(self):
+        got, applied = sm.apply_corrections(words("Tu perdes dinheiro em um estado, compras uma casa."), [
+            {"from": "perdes", "to": "pedes"}, {"from": "em um estado", "to": "emprestado"},
+            {"from": "compras uma casa", "to": "vendes tudo já"}, {"from": "não existe", "to": "não insiste"}])
+        self.assertEqual(" ".join(w["word"] for w in got), "Tu pedes dinheiro emprestado, compras uma casa.")
+        self.assertEqual(len(applied), 2)
+        self.assertAlmostEqual(got[3]["start"], 1.2)
+        self.assertAlmostEqual(got[3]["end"], 2.3)
+
+    def test_opener_is_skipped(self):
+        text = "Portanto, agora, as pessoas compram casas para depois arrendar a outros."
+        self.assertEqual(sm.skip_opener(words(text))[0]["word"], "as")
+        self.assertEqual(sm.skip_opener(words("Mas as pessoas compram casas para depois arrendar."))[0]["word"], "Mas")
+
+
 class Rendering(unittest.TestCase):
     def test_people_ignores_small_faces(self):
         self.assertEqual(render.count_people([(0, 0, 300), (0, 0, 250), (0, 0, 40)]), 2)
         self.assertEqual(render.count_people(None), 0)
+
+    def test_seats_ignore_statues(self):
+        left, right, statue = (0.06, 0.3, 0.33, 0.1), (0.058, 0.73, 0.33, 0.1), (0.03, 0.42, 0.08, 0.05)
+        seats = render.find_seats([sorted([statue, right, left], reverse=True)] * 5)
+        self.assertEqual([s[0] for s in seats], [0.3, 0.73])
+        self.assertIsNone(render.find_seats([[left, statue]] * 5 + [[]]))
 
     def test_short_shots_are_absorbed(self):
         shots = [{"start": 0, "end": 5, "people": 2}, {"start": 5, "end": 5.2, "people": 1}, {"start": 5.2, "end": 9, "people": 2},

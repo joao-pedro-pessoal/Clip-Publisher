@@ -66,12 +66,54 @@ def plan_parts(video, start, end, fps, detector_model, every=0.4):
             if detector is None:
                 detector = cv2.FaceDetectorYN.create(str(detector_model), "", (image.shape[1], image.shape[0]), 0.6)
             faces = detector.detect(image)[1]
-            main_face = max(faces, key=lambda f: f[2]) if faces is not None else None
-            samples.append((at, count_people(faces), None if main_face is None else (main_face[0] + main_face[2] / 2) / image.shape[1]))
+            hi, wi = image.shape[:2]
+            found = sorted(((float(f[2]) / wi, (float(f[0]) + float(f[2]) / 2) / wi, (float(f[1]) + float(f[3]) / 2) / hi, float(f[3]) / hi)
+                            for f in (faces if faces is not None else ())), reverse=True)
+            samples.append((at, count_people(faces), found[0][1] if found else None, found))
     capture.release()
     if not samples:
         raise RuntimeError("não foi possível ler a imagem do intervalo")
-    return merge_shots(shots_from_samples(samples, changes, start, end, 0.5 / float(fps)))
+    parts = merge_shots(shots_from_samples(samples, changes, start, end, 0.5 / float(fps)))
+    for part in parts:
+        if part["people"] >= 2:
+            part["seats"] = find_seats([s[3] for s in samples if part["start"] <= s[0] < part["end"]])
+    return parts
+
+
+def find_seats(faces_per_sample):
+    """As duas pessoas à mesa num plano geral: (x, y, altura da cara), da esquerda para a direita.
+
+    Estátuas, caveiras e quadros também passam por caras; as pessoas são as maiores.
+    """
+    seats = ([], [])
+    for faces in faces_per_sample:
+        if len(faces) < 2 or abs(faces[0][1] - faces[1][1]) < 0.15 or faces[1][0] * 2 < faces[0][0]:
+            continue
+        for seat, face in zip(seats, sorted(faces[:2], key=lambda f: f[1])):
+            seat.append(face)
+    if len(seats[0]) < max(1, len(faces_per_sample) / 2):
+        return None
+    middle = lambda values: sorted(values)[len(values) // 2]
+    return [tuple(middle([f[i] for f in seat]) for i in (1, 2, 3)) for seat in seats]
+
+
+def split_part(video, part, fps, out):
+    """Split screen fixo a partir do plano geral, cada pessoa na sua metade."""
+    size = probe(video)["video"]
+    width, height = int(size["width"]), int(size["height"])
+    half, seam, boxes = H // 2, 10, []
+    for x, y, face in part["seats"]:
+        # Aproximar sem ampliar demais: a cara fica com cerca de um terço da metade.
+        crop_h = min(height, max(face * height * 3, height * 0.42))
+        crop_w = min(width, crop_h * W / half)
+        left = min(max(0, x * width - crop_w / 2), width - crop_w)
+        top = min(max(0, y * height - crop_h * 0.42), height - crop_h)
+        boxes.append(f"crop={int(crop_w) // 2 * 2}:{int(crop_h) // 2 * 2}:{int(left)}:{int(top)},scale={W}:{half}:flags=lanczos,setsar=1")
+    run(["ffmpeg", "-y", "-nostdin", "-v", "error", "-ss", part["start"], "-t", part["end"] - part["start"], "-i", video, "-an",
+         "-filter_complex", f"[0:v]fps={fps},split[a][b];[a]{boxes[0]}[a1];[b]{boxes[1]}[b1];[a1][b1]vstack,"
+         f"drawbox=0:{half - seam // 2}:{W}:{seam}:0x0B0B0D:fill,format=yuv420p[v]",
+         "-map", "[v]", "-c:v", "libx264", "-preset", "fast", "-crf", "12", out])
+    return {"output_path": str(out), "layout_used": "split"}
 
 
 def shots_from_samples(samples, changes, start, end, half_frame):
@@ -273,7 +315,10 @@ def render(video, clip, words, out, cache, work, cfg, test_media=False):
     parts = plan_parts(video, start, end, fps, model)
     done_frames = 0
     for i, part in enumerate(parts):
-        result = podcli_clip(cache, video, part["start"], part["end"], work, f"part{i:02d}")
+        if part.get("seats"):
+            result = split_part(video, part, fps, work / f"part{i:02d}.mp4")
+        else:
+            result = podcli_clip(cache, video, part["start"], part["end"], work, f"part{i:02d}")
         total = round((part["end"] - start) * float(fps))
         part |= {"file": result["output_path"], "layout": result.get("layout_used") or "speaker",
                  "frames": total - done_frames, "from": done_frames / float(fps), "to": total / float(fps)}

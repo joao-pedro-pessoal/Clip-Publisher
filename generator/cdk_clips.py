@@ -113,6 +113,7 @@ def cmd_generate(args):
         os.execv(str(VENV), [str(VENV), *sys.argv])
     import quality
     import render
+    import select_moments as sm
     import transcribe as tr
 
     if not args.authorized:
@@ -179,6 +180,15 @@ def cmd_generate(args):
         number = max([c["number"] for c in known if c["episode_id"] == args.episode_id], default=0)
         limit = min(source["duration"], args.start + args.duration if args.duration else source["duration"])
         for clip in chosen:
+            spoken = sm.skip_opener([w for w in words if clip["start"] <= w["start"] and w["end"] <= clip["end"]])
+            corrections = []
+            if clip["selector"] == "claude":
+                second = " ".join(b.get("second_opinion", "") for b in transcript["blocks"] if b["start"] < clip["end"] and b["end"] > clip["start"])
+                try:
+                    corrections = sm.review_captions(spoken, second, cfg["selection"])
+                except (RuntimeError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
+                    log(f"  legendas por rever: {exc}")
+            clip |= {"start": spoken[0]["start"], "transcript": " ".join(w["word"] for w in sm.apply_corrections(spoken, corrections)[0])}
             number += 1
             name = clip_name(args.episode_id, number, args.test_media)
             before = max([w["end"] for w in words if w["end"] <= clip["start"]], default=0.0)
@@ -200,7 +210,7 @@ def cmd_generate(args):
                 "source_sha256": sha, "start_seconds": entry["start_seconds"], "end_seconds": entry["end_seconds"],
                 "start_timecode": timecode(entry["start_seconds"]), "end_timecode": timecode(entry["end_seconds"]),
                 "transcript": clip["transcript"], "transcript_agreement": round(sum(inside) / max(1, len(inside)), 2),
-                "summary": clip["summary"], "selection": {k: clip[k] for k in ("selector", "score", "reason")},
+                "caption_corrections": corrections, "summary": clip["summary"], "selection": {k: clip[k] for k in ("selector", "score", "reason")},
                 "required_hashtag": cfg["required_hashtag"], "review_required": True})
         manifest["runs"][key] = {"episode_id": args.episode_id, "start_seconds": args.start, "duration_seconds": args.duration}
         write_json(manifest_path, manifest)
@@ -213,7 +223,10 @@ def cmd_generate(args):
         shutil.rmtree(work, ignore_errors=True)
         meta = read_json(out / entry["metadata"])
         try:
-            framing = render.render(video, entry, words, final, CACHE, work, cfg, args.test_media)
+            inside = [w for w in words if entry["start_seconds"] <= (w["start"] + w["end"]) / 2 < entry["end_seconds"]]
+            captions, _ = sm.apply_corrections(inside, meta.get("caption_corrections", []))
+            meta["transcript"] = " ".join(w["word"] for w in captions)
+            framing = render.render(video, entry, captions, final, CACHE, work, cfg, args.test_media)
             result = quality.check(final, meta, framing, cfg)
             entry["status"] = "rejected" if result["errors"] else "ready"
         except (RuntimeError, OSError) as exc:

@@ -52,8 +52,8 @@ Um excerto é outro ficheiro, com tempos próprios: usar outro ID (`EP001A`). As
 
 1. **Transcrição.** Whisper large-v3-turbo (int8, CPU) escreve o texto. O modelo ONNX não dá tempos por palavra, por isso o Parakeet v3 ouve o mesmo áudio e serve de relógio. A concordância entre os dois fica no JSON; se for baixa, o clipe é rejeitado ou marcado para revisão.
 2. **Escolha.** O Claude recebe frases numeradas e só pode devolver intervalos contínuos; o texto vem sempre da transcrição. Cada clipe abre na frase mais forte do momento, sem mudar a ordem da conversa. Entre 25 e 60 s, até 90 s quando o contexto o exige.
-3. **Imagem.** O [Podcli](https://github.com/nmbrthirteen/podcli) (AGPL-3.0, fixado num commit, executado como programa externo) corta e reenquadra: segue a cara nos planos fechados e usa split screen quando há duas pessoas.
-4. **Legendas e som.** FFmpeg/libass. As legendas evitam os botões da direita e o rodapé do TikTok/Reels; em split ficam entre as duas caras. O áudio é o original, contínuo, só com ajuste de volume.
+3. **Imagem.** O [Podcli](https://github.com/nmbrthirteen/podcli) (AGPL-3.0, fixado num commit, executado como programa externo) corta e reenquadra: segue a cara nos planos fechados e usa split screen quando há duas pessoas. Num plano geral com as duas à mesa, o módulo faz o split ele próprio, porque o Podcli confunde estátuas e quadros com caras.
+4. **Legendas e som.** FFmpeg/libass. As legendas evitam os botões da direita e o rodapé do TikTok/Reels; em split ficam entre as duas caras. O áudio é o original, contínuo, só com ajuste de volume. Com o Claude, as palavras mal ouvidas são corrigidas comparando dois motores de transcrição; só entram trocas de som parecido, registadas em `caption_corrections` no JSON.
 5. **Verificação.** `scripts/scan_clips.py`, ffprobe, volume, silêncios, imagem preta, durações e tamanho (limite interno de 95 MiB).
 
 Sem `claude` disponível, `--selector auto` passa para a heurística. `--selector heuristic` força-a e mantém a transcrição na máquina; com o Claude, o texto do episódio é enviado à Anthropic através do teu login.
@@ -72,7 +72,7 @@ Sem `claude` disponível, `--selector auto` passa para a heurística. `--selecto
 ## Limitações
 
 - Não identifica quem fala. Num plano com duas pessoas mostra as duas; com três ou mais, o split mostra só duas e o JSON avisa.
-- As legendas são automáticas: nomes, calão e fala sobreposta precisam de revisão.
+- As legendas são automáticas, mesmo depois de corrigidas: nomes, calão, termos técnicos e fala sobreposta precisam de revisão.
 - A heurística não percebe o assunto: pode acabar já no tema seguinte, e o resumo dela é só o início do excerto. Serve de recurso; preferir o Claude.
 - A escolha dos momentos e os resumos são sugestões; `review_required` é sempre `true`.
 - Só CPU. Ver os tempos medidos em [docs/PILOT.md](docs/PILOT.md).
