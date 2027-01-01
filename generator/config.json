@@ -3,7 +3,9 @@
   "required_hashtag": "#cdkclips",
   "language": "pt",
   "clips": {
-    "max_per_run": 5,
+    "minutes_per_clip": 8,
+    "min_per_episode": 3,
+    "max_per_episode": 30,
     "min_seconds": 25,
     "max_seconds": 60,
     "context_max_seconds": 90,

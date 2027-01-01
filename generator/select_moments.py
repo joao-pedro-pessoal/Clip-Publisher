@@ -3,8 +3,10 @@
 O seletor só devolve índices de frases consecutivas da transcrição. Não pode
 reescrever, reordenar nem inventar conversa.
 """
+import concurrent.futures
 import difflib
 import json
+import math
 import os
 import re
 import subprocess
@@ -183,11 +185,48 @@ def skip_opener(words):
     return words
 
 
-def ask_claude(sents, cfg, options, taken=()):
+WINDOW_SECONDS = 40 * 60
+
+
+def target(seconds, cfg):
+    """Quantos clipes procurar: cresce com a duração do episódio."""
+    return max(cfg["min_per_episode"], min(cfg["max_per_episode"], round(seconds / 60 / cfg["minutes_per_clip"])))
+
+
+def windows(sents):
+    """Divide um episódio longo em partes iguais, para nenhuma ficar esquecida."""
+    span = sents[-1]["end"] - sents[0]["start"]
+    count = max(1, math.ceil(span / WINDOW_SECONDS))
+    parts = [[] for _ in range(count)]
+    for s in sents:
+        parts[min(count - 1, int((s["start"] - sents[0]["start"]) / span * count))].append(s)
+    return [p for p in parts if p]
+
+
+def ask_by_parts(sents, cfg, options, taken, limit, log=print):
+    """Pede momentos a cada parte do episódio. Só falha se todas falharem."""
+    parts = windows(sents)
+    # Um a mais por parte compensa respostas inválidas ou repetidas.
+    share = math.ceil(limit / len(parts)) + (len(parts) > 1)
+    found, errors = [], []
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        for job in [pool.submit(ask_claude, part, cfg, options, taken, share) for part in parts]:
+            try:
+                found += job.result()
+            except (RuntimeError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
+                errors.append(exc)
+    if len(errors) == len(parts):
+        raise errors[0]
+    for exc in errors:
+        log(f"  uma parte do episódio ficou por analisar ({exc}); repete com --more")
+    return found
+
+
+def ask_claude(sents, cfg, options, taken=(), count=5):
     lines = "\n".join(f"[{s['id']}] ({s['start']:.1f}-{s['end']:.1f}) {s['text']}" for s in sents)
     note = "".join(f"- Já existe um clipe entre {t['start']:.0f}s e {t['end']:.0f}s: não o repitas.\n" if t.get("same_source", True)
                    else f"- Já existe um clipe com esta conversa: «{' '.join(t['transcript'].split()[:40])}…». Não o repitas.\n" for t in taken)
-    prompt = PROMPT.format(count=cfg["max_per_run"], min=cfg["min_seconds"], max=cfg["max_seconds"],
+    prompt = PROMPT.format(count=count, min=cfg["min_seconds"], max=cfg["max_seconds"],
                            hard=cfg["context_max_seconds"], taken=note, lines=lines)
     return run_claude(prompt, SCHEMA, options)["clips"]
 
