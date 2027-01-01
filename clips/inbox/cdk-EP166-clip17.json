@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip17",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 1879.568,
+  "end_seconds": 1936.634,
+  "start_timecode": "00:31:19.568",
+  "end_timecode": "00:32:16.634",
+  "transcript": "É irónico, mas se olhares para a situação, porque estuda-se muito as .com como um período de irracionalidade nos mercados. Mas se tu olhares para as consequências da .com, do pré e o pós, tiveste um build-out de fibra brutal que permitiu que a queda da fibra, da transferência de informação dos Estados Unidos, que é isso, 90% em menos de um ano, e que permitiu que tu desenvolvesse o software stack e tudo, enquanto o resto do mundo estava atrás. E eu concordo 100%. A minha pergunta é coincidência? Não é coincidência. Outra pergunta, tu és o melhor do mundo durante tanto tempo, à sorte? Exato. Os americanos são totós. É isso, isto é à sorte. Eu não acho que é nada à sorte. E o interessante disto é, eu e isso estou absolutamente de acordo, faz parte da minha tese também. Os americanos vão construir isto. Isto vai ser uma bolha e vai haver excesso de oferta. Não há problema nenhum. Porque depois vai-se utilizar e eles vão fazer a infraestrutura toda em cima daquilo. E quem controla a infraestrutura? São eles. Isso não tenho dúvidas nenhumas.",
+  "transcript_agreement": 0.92,
+  "caption_corrections": [],
+  "title": "A bolha dot-com foi mesmo só irracional?",
+  "summary": "Defende-se que a bolha dot-com deixou nos Estados Unidos muita fibra ótica, que ajudou o país a ganhar avanço. Um dos intervenientes acredita que agora também haverá bolha e excesso de oferta, mas que os americanos ficarão a controlar a infraestrutura.",
+  "selection": {
+    "selector": "claude",
+    "score": 80,
+    "reason": "Contraria a ideia comum sobre as bolhas, explica-se com um exemplo simples e fecha com uma opinião firme sobre o que está a acontecer agora."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip17.mp4",
+  "sha256": "b353c79f9240fe5c201c0caf3eb32e91d0c89528166400a16543206e5fe8232f",
+  "duration_seconds": 57.08,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 33.64,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 33.64,
+      "to": 57.08,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.02,
+      "true_peak_db": -1.27,
+      "framed_share": 0.99,
+      "size_bytes": 24274746,
+      "fps": 25.0,
+      "duration_seconds": 57.08
+    }
+  },
+  "status": "delivered"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip02",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 252.246,
+  "end_seconds": 300.395,
+  "start_timecode": "00:04:12.246",
+  "end_timecode": "00:05:00.395",
+  "transcript": "O problema é que o que é que tu deixas de fazer para estar no imobiliário. Estás a dizer que é mal investment? Eu não estou a dizer que é mal investment. Tu estás a ter sinais Sim, mas estás a sacar o capital para um setor não produtivo Porque o setor das casas é não produtivo Ou seja, as casas são feitas para que os viverem neles Tem uma utilidade, mas é não produtiva Tu preferias uma fábrica ou casas? Claro que sim. A fábrica cria trabalho, é mais Certo? É menos especulativo. Dá para exportar. Exatamente. Cria valor na economia a longo prazo. Uma casa não. Uma casa cria alguma utilidade e existem alguns serviços à volta daquilo, mas nada comparado Vamos lá ver. Nunca é bom que exista o one size fits all, ou seja, uma indústria que domine todas. Isso nunca é bom. Porque no dia em que o ciclo vem ao contrário, a tua economia afunda a pique.",
+  "transcript_agreement": 0.85,
+  "caption_corrections": [
+    {
+      "from": "explorar.",
+      "to": "exportar."
+    }
+  ],
+  "title": "O que Portugal perde com tanto imobiliário",
+  "summary": "Defende-se que o capital aplicado em casas deixa de ir para setores produtivos, como fábricas. O interveniente avisa que depender de uma só indústria faz a economia afundar quando o ciclo muda.",
+  "selection": {
+    "selector": "claude",
+    "score": 82,
+    "reason": "Abre com uma frase que prende, compara casas com fábricas de forma simples e fecha com um aviso claro."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip02.mp4",
+  "sha256": "e44e48d37f279a5a51b6d77ebc508bebd6e9b822618053bc4e6ac3a68fb9c109",
+  "duration_seconds": 48.16,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 0.64,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 0.64,
+      "to": 9.92,
+      "people": 3,
+      "layout": "split"
+    },
+    {
+      "from": 9.92,
+      "to": 22.4,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 22.4,
+      "to": 48.16,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "0.6-9.9s: mais de duas pessoas, o split mostra só duas"
+    ],
+    "metrics": {
+      "lufs": -14.05,
+      "true_peak_db": -1.26,
+      "framed_share": 1.0,
+      "size_bytes": 17803776,
+      "fps": 25.0,
+      "duration_seconds": 48.16
+    }
+  },
+  "status": "delivered"
+}

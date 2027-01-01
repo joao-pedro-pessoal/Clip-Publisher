@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166A-clip02",
+  "test_media": false,
+  "episode_id": "EP166A",
+  "source_sha256": "9fb93f1856c19404685a8ec35f10c5d1497cc1f42628196901c9d66c461517f2",
+  "start_seconds": 401.08,
+  "end_seconds": 458.398,
+  "start_timecode": "00:06:41.080",
+  "end_timecode": "00:07:38.398",
+  "transcript": "as margin loans são os empréstimos que as corretoras americanas fazem para a compra de ativos. Vamos lá ver se tu pedes uma margin loan não é para ficar à ordem, não é? Para investir. Tu pagas, tens um custo de capital associado a isso. Só para teres uma ideia, em 2021 as taxas estavam a zero. As margin loans estavam à volta de um trilião. Um tri. 1.1 tri. Depois veio 22. As taxas dispararam a pique. o mercado corrigiu 30%. E as margin loans corrigiram mais ou menos 30% também. Viemos de um tri para 600, 700 bis. Hoje estamos em 1.5 tri, mas as taxas não estão a zero. Estão a seis. Se fores ver o estudo dos últimos 30 anos, a correção no mercado tende a ser equivalente a mais ou menos à correção nas margin loans. Ou seja, as margin loans corrigem, o mercado corrige 30, as margin loans em média corrigem também 30 do valor em questão, do máximo.",
+  "transcript_agreement": 0.9,
+  "caption_corrections": [
+    {
+      "from": "Quando lá vê",
+      "to": "Vamos lá ver"
+    },
+    {
+      "from": "trilhão",
+      "to": "trilião"
+    },
+    {
+      "from": "pis",
+      "to": "bis"
+    },
+    {
+      "from": "equivalente há mais",
+      "to": "equivalente a mais"
+    },
+    {
+      "from": "menos a correção",
+      "to": "menos à correção"
+    }
+  ],
+  "summary": "Explica o que são as margin loans e como passaram de cerca de 1,1 biliões de dólares em 2021 para 600 a 700 mil milhões em 2022, estando agora em 1,5 biliões com taxas que já não estão a zero. Segundo o estudo citado, a correção do mercado tende a ser semelhante à destes empréstimos.",
+  "selection": {
+    "selector": "claude",
+    "score": 80,
+    "reason": "Começa com uma definição simples e usa números concretos para chegar a uma conclusão clara sobre o risco de queda do mercado."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166A-clip02.mp4",
+  "sha256": "6faebe6eb3b676b1df930285c1421a307649ab2424a9bbf04abe3a3c8cbf1681",
+  "duration_seconds": 57.32,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 26.0,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 26.0,
+      "to": 31.8,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 31.8,
+      "to": 37.8,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 37.8,
+      "to": 57.32,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -13.92,
+      "true_peak_db": -0.57,
+      "framed_share": 1.0,
+      "size_bytes": 21376600,
+      "fps": 25.0,
+      "duration_seconds": 57.32
+    }
+  },
+  "status": "delivered",
+  "title": "Investir com dinheiro emprestado?",
+  "edited": true
+}

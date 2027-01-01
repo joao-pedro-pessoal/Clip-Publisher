@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip20",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 8659.192,
+  "end_seconds": 8697.556,
+  "start_timecode": "02:24:19.192",
+  "end_timecode": "02:24:57.556",
+  "transcript": "Efetivamente, nos Estados Unidos, se tu tiveres mais que 20 milhões, se o casal tiver mais que 20 milhões, o Estado vai ficar com 40% de toda Existe um mecanismo de E não há forma de esquema de fugir a isso como há aqui em Portugal e muitas merdas. Lá é mesmo a sério. Tens de fazer uma fundação, essa fundação tem que ser gerida por uma coisa. É tudo público. Todo cêntimo é público. Tu tens de dizer a quem é que deste 10 euros, a quem deste 20, a quem deste 30. É tudo muito escrutinado. É uma fundação a sério. Mas se calhar na maior parte do mundo, o mundo é feito Não sei quantos Sim, a maior parte do mundo é um circo. Pronto.",
+  "transcript_agreement": 0.88,
+  "caption_corrections": [
+    {
+      "from": "descrutinado",
+      "to": "escrutinado"
+    }
+  ],
+  "title": "Heranças: nos EUA «é mesmo a sério»?",
+  "summary": "Defende-se que, nos Estados Unidos, o Estado fica com 40% das heranças de casais com mais de 20 milhões e que as fundações são muito escrutinadas. Compara-se com Portugal, onde, segundo é dito, há formas de fugir.",
+  "selection": {
+    "selector": "claude",
+    "score": 78,
+    "reason": "Tema de impostos e heranças, com números concretos e comparação com Portugal que gera debate. Fecha com uma tirada sobre o resto do mundo. Convém confirmar os valores antes de publicar."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip20.mp4",
+  "sha256": "7c2ee1df5dbfb8d4c9d82673643c1a00d4c95eaa7ab89c61dc0c7daab1bac87a",
+  "duration_seconds": 38.36,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 31.64,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 31.64,
+      "to": 38.36,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.01,
+      "true_peak_db": -1.33,
+      "framed_share": 1.0,
+      "size_bytes": 16533611,
+      "fps": 25.0,
+      "duration_seconds": 38.36
+    }
+  },
+  "status": "delivered"
+}

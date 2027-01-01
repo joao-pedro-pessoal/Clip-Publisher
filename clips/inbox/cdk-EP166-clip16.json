@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip16",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 7173.75,
+  "end_seconds": 7206.231,
+  "start_timecode": "01:59:33.750",
+  "end_timecode": "02:00:06.231",
+  "transcript": "A minha tese a seguir vai ser que tu tens que implementar mecanismos de controle com uma crise controlada. Isto não pode estourar para destruir Não pode, não. Isto tem que passar por uma crise que aquece o suficiente para tu meteres câmaras, para meteres controle. E mais, sabes o que é que ainda é melhor? Quem vai pedir é a classe média. O gajo que antes tinha o carro na rua e um mês depois vai à rua e o carro era novo e de repente não tem pneus. Ou não tem volante. Isto começa a acontecer, mesmo que seja numa franja, a necessidade de segurança que pode ser aplicada a seguir e é pedida pela classe média é gigante.",
+  "transcript_agreement": 0.89,
+  "caption_corrections": [
+    {
+      "from": "a pedida",
+      "to": "é pedida"
+    }
+  ],
+  "title": "Quem vai pedir mais controlo? A classe média",
+  "summary": "Um dos intervenientes apresenta a sua tese de que uma crise controlada levará à instalação de câmaras e mecanismos de controlo. Na sua opinião, será a classe média a pedi-los quando sentir a insegurança.",
+  "selection": {
+    "selector": "claude",
+    "score": 84,
+    "reason": "Abre com uma tese forte e provocadora, ilustra-a com o exemplo concreto do carro sem pneus e fecha com a conclusão sobre a classe média."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip16.mp4",
+  "sha256": "c9bf4f307bb4d35fe7fb328f3a859adc9654ff7c51119e4944eacc8c38460bbf",
+  "duration_seconds": 32.48,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 13.08,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 13.08,
+      "to": 19.08,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 19.08,
+      "to": 32.48,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.36,
+      "true_peak_db": -1.4,
+      "framed_share": 1.0,
+      "size_bytes": 13148201,
+      "fps": 25.0,
+      "duration_seconds": 32.48
+    }
+  },
+  "status": "delivered"
+}

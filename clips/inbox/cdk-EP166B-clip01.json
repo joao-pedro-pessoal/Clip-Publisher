@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166B-clip01",
+  "test_media": false,
+  "episode_id": "EP166B",
+  "source_sha256": "d27ce6dd607ad0e324436a8c7225578a85186ee80cec28628623a32b72092653",
+  "start_seconds": 459.32,
+  "end_seconds": 502.912,
+  "start_timecode": "00:07:39.320",
+  "end_timecode": "00:08:22.912",
+  "transcript": "Vamos falar de pessoas normais. Eu tenho uma casa, comprei uma casa a 400 mil euros, o banco emprestou-me, eu tenho um esforço de 45%. Eu tenho 10 mil euros em bitcoin. Eu já percebi. E eu tenho umas ações. E agora eu fiquei desempregado. E agora preciso de dinheiro. Tu vais vender. Mais. Mas tu estás-me a falar de bitcoin. Mas tu estás-me a falar de bitcoin. Bitcoin. Primeiro o depósito a prazo. Bitcoin. As ações. Vais vender estas merdas. S&P. S&P. Aquela coisa que tu dizias que não vendias até ser velhote. E mais. Que precisas de cash. E precisam todos ao mesmo tempo. Esse é que é o problema. Essa é que é a questão. E o problema é que tu vais vender coisas que compraste a achar que não ias vender, o float é muito pequeno, não há compradores.",
+  "transcript_agreement": 0.77,
+  "caption_corrections": [
+    {
+      "from": "impostou-me,",
+      "to": "emprestou-me,"
+    },
+    {
+      "from": "da prazo.",
+      "to": "a prazo."
+    },
+    {
+      "from": "Vai vender estas",
+      "to": "Vais vender estas"
+    },
+    {
+      "from": "se esvelhote.",
+      "to": "ser velhote."
+    },
+    {
+      "from": "Que precisas. Que és.",
+      "to": "Que precisas de cash."
+    }
+  ],
+  "title": "E se ficares sem emprego com a casa a pagar?",
+  "summary": "Dá-se o exemplo de quem tem uma casa com 45% de taxa de esforço e fica desempregado, tendo de vender bitcoin e ações. O problema apontado é que muitos precisam de vender ao mesmo tempo e não há compradores.",
+  "selection": {
+    "selector": "claude",
+    "score": 88,
+    "reason": "Abre com um convite direto a falar de pessoas normais, usa um caso concreto de casa, desemprego e poupanças e fecha com a conclusão sobre a falta de compradores."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166B-clip01.mp4",
+  "sha256": "2a966106d550b7facae442c308cc0d1d71bf165aca4233d285d3e26528eb4bce",
+  "duration_seconds": 43.6,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 36.08,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 36.08,
+      "to": 43.6,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "rever legendas: concordância da transcrição 0.77"
+    ],
+    "metrics": {
+      "lufs": -13.82,
+      "true_peak_db": -1.3,
+      "framed_share": 1.0,
+      "size_bytes": 21322946,
+      "fps": 25.0,
+      "duration_seconds": 43.6
+    }
+  },
+  "status": "delivered"
+}

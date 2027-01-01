@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166A-clip05",
+  "test_media": false,
+  "episode_id": "EP166A",
+  "source_sha256": "9fb93f1856c19404685a8ec35f10c5d1497cc1f42628196901c9d66c461517f2",
+  "start_seconds": 687.15,
+  "end_seconds": 713.6,
+  "start_timecode": "00:11:27.150",
+  "end_timecode": "00:11:53.600",
+  "transcript": "é o comprador marginal, que tem por base muito do retalho global. Os investidores de retalho à volta do mundo nos últimos seis anos desde o Covid descobriram o S&P 500 e as corretoras online. Quando tu começas a ter toda a gente a comprar S&P 500, a dizer eu só vendo isto na reforma O gajo que está a comprar, se está a 400 ele compra, se tiver a 1000 ele compra. Ele não quer saber do preço. Ele nem faz coisa. Ele nem quer saber.",
+  "transcript_agreement": 0.87,
+  "caption_corrections": [],
+  "summary": "Fala do comprador marginal, muito assente nos pequenos investidores de todo o mundo, que desde a Covid descobriram o S&P 500 e as corretoras online. Diz que quem só pensa vender na reforma compra sem querer saber do preço.",
+  "selection": {
+    "selector": "claude",
+    "score": 62,
+    "reason": "Observação provocadora sobre o investidor comum, com que muitos ouvintes se podem identificar. O arranque é um pouco menos forte do que nos outros momentos."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166A-clip05.mp4",
+  "sha256": "cd1b6b45dec580196126ab0b09984fd57bdcf2c46c78abd98d21fb18c6db3f29",
+  "duration_seconds": 26.44,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 26.44,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -13.63,
+      "true_peak_db": -1.17,
+      "framed_share": 1.0,
+      "size_bytes": 10383782,
+      "fps": 25.0,
+      "duration_seconds": 26.44
+    }
+  },
+  "status": "delivered",
+  "title": "Compram S&P 500 sem olhar ao preço?",
+  "edited": true
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip13",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 5211.702,
+  "end_seconds": 5266.264,
+  "start_timecode": "01:26:51.702",
+  "end_timecode": "01:27:46.264",
+  "transcript": "Eu vou-te ser sincero, o imobiliário neste momento Se o governo continua a proteger, não está a fazer um favor à economia. Está a dar cabo da economia. É como te digo, os fatores de produção não estão a vir para Portugal sem subsídios. O governo português, se calhar, sabe isto. Porque a verdade é que tu diz assim, programas de apoio ao imobiliário. Tens as portas 63 ou 65, tens as bonificações, tens 30 linhas e mais alguma. E as pessoas querem casas, coitados. Exato, 30 linhas e mais alguma. Então e os subsídios que têm a dar à indústria? Não é imobiliário? eu categorizo, os subsídios que a Prozis pode receber não são só competitividade relativa, é competitividade interna. Contra a decisão da alocação do gestor e do investidor, que diz, eu vou investir na Prozis porque isto faz sentido do ponto de vista do retorno ajustado. Portanto, na realidade, o imobiliário está a ir muito além dos números que o governo mostra. Mas pudesse-se arriscar o que diz.",
+  "transcript_agreement": 0.93,
+  "caption_corrections": [],
+  "title": "Proteger o imobiliário prejudica a economia?",
+  "summary": "É defendido que, se o Governo continuar a proteger o imobiliário, prejudica a economia. Comparam-se os muitos apoios à compra de casa com os subsídios à indústria.",
+  "selection": {
+    "selector": "claude",
+    "score": 72,
+    "reason": "Posição contra a corrente sobre habitação e apoios do Estado, que pode gerar debate."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip13.mp4",
+  "sha256": "ba31b7c63faa0abae071b6c3656a53fd4065cf4279a8d724bede86cb06049c62",
+  "duration_seconds": 54.56,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 5.64,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 5.64,
+      "to": 37.68,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 37.68,
+      "to": 43.68,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 43.68,
+      "to": 54.56,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.03,
+      "true_peak_db": -0.98,
+      "framed_share": 1.0,
+      "size_bytes": 20668278,
+      "fps": 25.0,
+      "duration_seconds": 54.56
+    }
+  },
+  "status": "delivered"
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166B-clip02",
+  "test_media": false,
+  "episode_id": "EP166B",
+  "source_sha256": "d27ce6dd607ad0e324436a8c7225578a85186ee80cec28628623a32b72092653",
+  "start_seconds": 202.336,
+  "end_seconds": 290.52,
+  "start_timecode": "00:03:22.336",
+  "end_timecode": "00:04:50.520",
+  "transcript": "Vou-te explicar, existe aqui várias coisas a acontecer Mas uma delas é, tu tens um milhão e meio em cash Não consegues metê-lo no sistema bancário, seja por que razão for Por muitas razões Vais a um card show Encontras um tipo que tem uma caixa dessas Nos Estados Unidos, onde não há limite Nas transferências Mas isso foi feito com os carros usados Mas deixa-me explicar Claro, mas uma caixa de Pokémon é portátil Entras no avião e ninguém te diz nada Estás a levar um milhão e meio e ninguém te para na fronteira Nem sabem quanto é que vale Ou seja, é um complemento do Bitcoin É, mas é, ainda tenho mais É seguir Nos Estados Unidos tu podes comprar em cash um milhão de euros que quiseres Não é contra a lei, tu podes fazer um pagamento em cash no valor que tu quiseres Agarras na caixa Metes no eBay. A transação é feita no eBay, é-te comprado por um milhão e meio, tu pagas a comissão de 5% ou 7% ao eBay e de repente tens uma transferência para a tua conta bancária em Portugal, um milhão e meio. E as finanças dizem, oi, onde é que veio esse um milhão e meio? Tu dizes, transferência do eBay, desta caixa. E ele diz, e a caixa veio de onde? Caixa. Olha, quando tinha, em 1999, quando tinhas 6 anos, a minha avó deu-me isto. No Natal. E como é que tu controlas isto? É que as cartas não são serializadas. Não são. Aquilo pode ter sido dado em 99 no Natal. Portanto, o que acontece aqui é que tu tens um esquema que é altamente diferenciado. Estás a dizer que o sistema do Pokémon é um sistema de lavagem de dinheiro? Uma boa parte, sim. Há uma grande parte de lavagem.",
+  "transcript_agreement": 0.89,
+  "caption_corrections": [
+    {
+      "from": "Pokémon é Entras",
+      "to": "Pokémon é portátil Entras"
+    },
+    {
+      "from": "euros quiseres",
+      "to": "euros que quiseres"
+    },
+    {
+      "from": "deu misto",
+      "to": "deu-me isto"
+    }
+  ],
+  "title": "Cartas Pokémon para lavar dinheiro?",
+  "summary": "Descreve-se como alguém com um milhão e meio em dinheiro podia comprar uma caixa antiga de Pokémon, vendê-la no eBay e receber o valor na conta em Portugal. Na opinião de um dos intervenientes, há aqui uma grande parte de lavagem de dinheiro.",
+  "selection": {
+    "selector": "claude",
+    "score": 86,
+    "reason": "História surpreendente, fácil de seguir, com a pergunta sobre as Finanças, a piada da avó e uma resposta clara no fim. Precisa de passar dos 60 segundos para mostrar o esquema completo."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166B-clip02.mp4",
+  "sha256": "b4b4907c0f3e1a00bc0921e6426897b58c2b73b5e60ec6dbd88135a11ddcfdcd",
+  "duration_seconds": 88.2,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 0.56,
+      "people": 3,
+      "layout": "split"
+    },
+    {
+      "from": 0.56,
+      "to": 16.36,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 16.36,
+      "to": 32.72,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 32.72,
+      "to": 83.4,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 83.4,
+      "to": 88.2,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "passa dos 60s para manter o contexto",
+      "0.0-0.6s: mais de duas pessoas, o split mostra só duas"
+    ],
+    "metrics": {
+      "lufs": -14.16,
+      "true_peak_db": -1.23,
+      "framed_share": 1.0,
+      "size_bytes": 39413006,
+      "fps": 25.0,
+      "duration_seconds": 88.2
+    }
+  },
+  "status": "delivered"
+}

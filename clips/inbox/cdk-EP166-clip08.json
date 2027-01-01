@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip08",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 8007.9,
+  "end_seconds": 8057.8,
+  "start_timecode": "02:13:27.900",
+  "end_timecode": "02:14:17.800",
+  "transcript": "houve um gajo, um youtuber inglês conhecido que fez um vídeo, a dizer eu fiquei o gajo mais rico do mundo durante 5 minutos ou 10 minutos o gajo montou uma empresa com um bilião de ações, ou dez biliões de ações, incorporou a empresa. Foi à rua e encontrou uma mulher chamada Grace, que disse, sim senhora Grace, consegues-me comprar esta ação por 50 euros? A Grace comprou por 50 euros. O gajo mandou uma carta para o notário com a transferência, com a coisa, dizer, olha, eu tenho dez biliões de ações e a Grace comprou 50, eu valgo 500 bis. Exato. E os gajos disseram, atenção, isto é verdade, mas pode ter problemas fiscais. E o gajo a seguir cancelou tudo. Isto é o ponto de Paper Wealth. Isto é paper wealth. Ou seja, tu não podes dizer que é que ele não vale os 500 bis. Porque a Grace pagou 50 euros. Só que, quanto é que valem as outras 999 milhões de ações? Não pode valer tudo muito. É isso.",
+  "transcript_agreement": 0.88,
+  "caption_corrections": [
+    {
+      "from": "quer dizer eu fiquei",
+      "to": "a dizer eu fiquei"
+    },
+    {
+      "from": "um bilhão",
+      "to": "um bilião"
+    },
+    {
+      "from": "ou dez bilhões",
+      "to": "ou dez biliões"
+    },
+    {
+      "from": "se isso não era Grace",
+      "to": "sim senhora Grace"
+    },
+    {
+      "from": "tenho dez bilhões",
+      "to": "tenho dez biliões"
+    },
+    {
+      "from": "500 bichos",
+      "to": "500 bis"
+    },
+    {
+      "from": "já se cancelou",
+      "to": "a seguir cancelou"
+    }
+  ],
+  "title": "Ficou o mais rico do mundo com 50 euros?",
+  "summary": "Para explicar a falta de liquidez, conta-se o caso de um youtuber que criou uma empresa com milhares de milhões de ações e vendeu uma por 50 euros, ficando no papel com uma fortuna enorme. A conclusão é que riqueza em papel não se gasta.",
+  "selection": {
+    "selector": "claude",
+    "score": 74,
+    "reason": "História surpreendente e fácil de entender, que explica a diferença entre valor no papel e dinheiro real. Passa dos 60 segundos porque a história precisa de ficar completa."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip08.mp4",
+  "sha256": "b3903fa18b832ff70b61747676022c1390a2b7fdce8aa5e1ce258889c2fd6f0a",
+  "duration_seconds": 49.92,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 37.0,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 37.0,
+      "to": 41.52,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 41.52,
+      "to": 49.92,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.43,
+      "true_peak_db": -1.15,
+      "framed_share": 1.0,
+      "size_bytes": 21836036,
+      "fps": 25.0,
+      "duration_seconds": 49.92
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

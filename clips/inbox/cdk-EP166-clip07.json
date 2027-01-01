@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip07",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 5152.342,
+  "end_seconds": 5199.548,
+  "start_timecode": "01:25:52.342",
+  "end_timecode": "01:26:39.548",
+  "transcript": "Portanto, tu criaste agentes económicos que acham que são invencíveis há 12 anos. Gosto disso. E isto é um problema. Porque quando o pessoal diz assim há a minha reserva de emergência. Há a minha expectativa. Toda essa reserva está a ser Quando tu dizes que criou uma reserva e defines o valor, tu defines o valor com base nas tuas expectativas atuais que são criadas com base na tua memória. Se a tua memória é enviesada a um regime, as expectativas que tu usas para criar um buffer também mudam. As tuas expectativas daquilo que é um choque também mudam. E, portanto, o que acontece? Uma subida das taxas, perder o emprego e conseguir apenas um que pague menos. Há vários fatores que de um momento para o outro podem deslocar que para ti era um given. Isto não mexe. E aí a deslocação é brutal.",
+  "transcript_agreement": 0.92,
+  "caption_corrections": [],
+  "title": "12 anos sem crise: achamo-nos invencíveis?",
+  "summary": "Defende-se que 12 anos sem um abrandamento sério criaram a ideia de invencibilidade e enviesaram o cálculo das reservas de emergência. Uma subida das taxas ou a perda do emprego podem causar um choque brutal.",
+  "selection": {
+    "selector": "claude",
+    "score": 79,
+    "reason": "Toca na poupança, no emprego e nas taxas de juro de quem ouve, com uma opinião clara e uma conclusão forte."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip07.mp4",
+  "sha256": "3b0cc2c36b35255d2791b8706535b02f168de6f1ef6c5639c746f56a22489ccd",
+  "duration_seconds": 47.2,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 3.24,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 3.24,
+      "to": 7.24,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 7.24,
+      "to": 47.2,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.12,
+      "true_peak_db": -1.17,
+      "framed_share": 1.0,
+      "size_bytes": 21951622,
+      "fps": 25.0,
+      "duration_seconds": 47.2
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

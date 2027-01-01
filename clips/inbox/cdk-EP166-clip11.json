@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip11",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 5032.48,
+  "end_seconds": 5071.72,
+  "start_timecode": "01:23:52.480",
+  "end_timecode": "01:24:31.720",
+  "transcript": "Cartas Pokémon. Tu hoje em dia tens os card shows, onde as pessoas vão trocar físico, mas todos os deals são feitos fisicamente com base numa trade digital. Tu tradas uma, em alguns casos, tu tradas uma carta digitalmente e depois toda a gente assume que o preço daquela carta, aquela única transacionada, ou as últimas três vendas, dita o preço de todas as outras que estão a ser transacionadas no mercado. Ou seja, a mesma coisa com o mercado real estate em Portugal. Se tivesse que vender, se amanhã vierem 30% das casas para o mercado, o preço parte. Mas se houver uma franja A mesma coisa do passive bid que falámos anteriormente. Portanto, a franja dita o preço. Portanto, tu não tens que ter uma quantidade absurda de capital a entrar para o preço subir.",
+  "transcript_agreement": 0.95,
+  "caption_corrections": [
+    {
+      "from": "dita ao",
+      "to": "dita o"
+    },
+    {
+      "from": "Cart Tu",
+      "to": "Tu"
+    }
+  ],
+  "title": "O que cartas Pokémon dizem sobre as casas",
+  "summary": "Com o exemplo das cartas Pokémon, explica-se que poucas transações podem ditar o preço de todo um mercado. Aplicado ao imobiliário em Portugal, não é preciso muito capital para os preços subirem.",
+  "selection": {
+    "selector": "claude",
+    "score": 80,
+    "reason": "A analogia inesperada prende e torna a formação de preços das casas fácil de perceber."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip11.mp4",
+  "sha256": "e324c7bf1389253aecfe0ad60ecbdc6f2c98e030ddc334b6150074fc61b84f82",
+  "duration_seconds": 39.24,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 29.2,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 29.2,
+      "to": 35.2,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 35.2,
+      "to": 39.24,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -13.98,
+      "true_peak_db": -1.29,
+      "framed_share": 1.0,
+      "size_bytes": 15690754,
+      "fps": 25.0,
+      "duration_seconds": 39.24
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

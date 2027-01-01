@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip06",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 7654.78,
+  "end_seconds": 7712.976,
+  "start_timecode": "02:07:34.780",
+  "end_timecode": "02:08:32.976",
+  "transcript": "No outro dia roubaram um carro E a polícia mostrou-me onde é que o carro tinha andado. Olha, nesta bomba de gasolina, naquela bomba de gasolina, naquela bomba de gasolina. Eu falei, como é que este gajo tinha acesso às câmaras todas de South Florida? E não é só isso, há uma vertente interessante, que é pré-AI. Tu até podias ter 10 milhões de câmaras. E humanos para ler 10 milhões de vídeos. Agora é fácil. Ou seja, tu antes não tinhas, tu até podias ter controle. mas roubaram-te o carro, diz mas oh Miguel, onde é que roubaram? Olha, roubaram-me naquela zona do Porto, o gajo vai lá e vai ver essas câmaras agora, para controlar tudo, não dá é que o gajo nem precisa de matrícula, só diz a cor nada e o gajo faz um mapa dos o gajo vê tudo ao mesmo tempo o gajo não faz tudo, o gajo desmultiplica-se por centenas de milhares de agentes e vê tudo ah, está uma coisa inacreditável vai ser difícil roubar carros o que eu quero dizer é, o controlo agora é muito mais eficiente, não porque tu precisas de mais dados mas Isso cria riscos em sistemas autoritários. Se não tiveres uma democracia mesmo sólida, escolhe onde queres viver.",
+  "transcript_agreement": 0.82,
+  "caption_corrections": [
+    {
+      "from": "o Manos",
+      "to": "humanos"
+    },
+    {
+      "from": "garros",
+      "to": "carros"
+    },
+    {
+      "from": "estou uma coisa",
+      "to": "está uma coisa"
+    },
+    {
+      "from": "câmeras",
+      "to": "câmaras"
+    }
+  ],
+  "title": "A polícia sabia por onde andou o carro",
+  "summary": "Um dos intervenientes conta que, depois do roubo de um carro, a polícia lhe mostrou por onde ele tinha passado. Defende que a IA tornou o controlo muito mais eficiente e que isso cria riscos em sistemas autoritários.",
+  "selection": {
+    "selector": "claude",
+    "score": 85,
+    "reason": "Começa com uma história concreta, explica sem jargão o que a IA muda na videovigilância e fecha com um aviso forte sobre democracia."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip06.mp4",
+  "sha256": "bb52037bb37af48032667b0f6932739001d61682243072466688cc06908cb068",
+  "duration_seconds": 58.2,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 12.36,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 12.36,
+      "to": 43.16,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 43.16,
+      "to": 47.64,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 47.64,
+      "to": 58.2,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.09,
+      "true_peak_db": -1.35,
+      "framed_share": 1.0,
+      "size_bytes": 23921806,
+      "fps": 25.0,
+      "duration_seconds": 58.2
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip14",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 7120.928,
+  "end_seconds": 7151.894,
+  "start_timecode": "01:58:40.928",
+  "end_timecode": "01:59:11.894",
+  "transcript": "Os Estados Unidos, em termos de prosperidade, está mais desenvolvido que o resto do planeta. Então o que é que acontece nos Estados Unidos? Como um pobre tem A escada social existe. Existe, e não é só isso. E tens um pobre que tem dois carros tem televisão LG, tem combustível para o que quiser, tem uma casa que custa 100 mil dólares, ainda por cima recebe food stamps, o gajo não te vai chatear a cabeça por andar de jato privado. Ele não quer saber. Ele quer uma vida tranquila. A questão é que isso é sustentável nos 5, nos 10 ou nos 15. O problema é a transição. É a transição.",
+  "transcript_agreement": 0.81,
+  "caption_corrections": [
+    {
+      "from": "já deprimado",
+      "to": "de jato privado"
+    }
+  ],
+  "title": "Ser pobre nos EUA é assim tão mau?",
+  "summary": "Defende-se que nos Estados Unidos uma pessoa pobre pode ter carros, casa e apoios alimentares, e por isso quer uma vida tranquila. A ressalva é que o problema está na transição e em saber se isso é sustentável.",
+  "selection": {
+    "selector": "claude",
+    "score": 66,
+    "reason": "Afirmação provocadora sobre nível de vida, acompanhada da ressalva sobre a sustentabilidade."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip14.mp4",
+  "sha256": "b808b404ee8494fbd87d412458fce8628824e099373ca3d96300bf35b3576dec",
+  "duration_seconds": 30.96,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 26.6,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 26.6,
+      "to": 30.96,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -13.59,
+      "true_peak_db": -1.25,
+      "framed_share": 1.0,
+      "size_bytes": 13439769,
+      "fps": 25.0,
+      "duration_seconds": 30.96
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip18",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 7069.92,
+  "end_seconds": 7118.438,
+  "start_timecode": "01:57:49.920",
+  "end_timecode": "01:58:38.438",
+  "transcript": "Daqui a 200 anos, os teus bisnetos vão-lhe perguntar então, tu vives aqui na Foz do Porto e tens estas coisas todas, porquê? O meu trisavô fez a Prozis. E tu basicamente estás a impor a toda a gente que nasce naquela altura um pacto social que foi fixo 300 anos antes. E isto é um problema. Tu achas que tu não vês a tendência? Eu vejo a tendência que nós à medida que fazemos este processo de conseguir produzir tudo a um baixo custo, sem ter que escravizar os humanos. Vai haver abundância da base. E depois o resto vai ser o eixo, o luxo. É isso, o resto é o luxo. Mas porquê é que tu tens que ter luxo e eu não? Porque eu sou da família dos Emmanuel, de há 300 anos e tu és Eu não vejo esse problema nos Estados Unidos.",
+  "transcript_agreement": 0.89,
+  "caption_corrections": [
+    {
+      "from": "dá 300 anos",
+      "to": "de há 300 anos"
+    },
+    {
+      "from": "fez a prosa",
+      "to": "fez a Prozis"
+    }
+  ],
+  "title": "Porque é que tu tens luxo e eu não?",
+  "summary": "É colocada a questão de como um pacto social fixado há séculos justificaria a riqueza herdada pelos bisnetos. Outro interveniente responde que haverá abundância na base e que o resto será luxo.",
+  "selection": {
+    "selector": "claude",
+    "score": 80,
+    "reason": "A imagem dos bisnetos torna a questão da herança e da desigualdade fácil de entender, com contraponto e discussão direta entre os dois."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip18.mp4",
+  "sha256": "911a304ed9fef136e34f2e8d27ca0841763e26cdf0cc6193e28644be2579a369",
+  "duration_seconds": 48.52,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 21.88,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 21.88,
+      "to": 48.52,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -13.93,
+      "true_peak_db": -1.3,
+      "framed_share": 1.0,
+      "size_bytes": 20031032,
+      "fps": 25.0,
+      "duration_seconds": 48.52
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

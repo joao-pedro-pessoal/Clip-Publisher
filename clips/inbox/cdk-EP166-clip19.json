@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip19",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 4781.904,
+  "end_seconds": 4826.766,
+  "start_timecode": "01:19:41.904",
+  "end_timecode": "01:20:26.766",
+  "transcript": "Por exemplo, o engraçado, o Brasil, um dos grandes conflitos com o Brasil é o PIX. O PIX foi criado pelo Banco Central e foi forçado, foi criado. Foi 2 milhões de euros. O equivalente a 10 milhões de reais. Ah, meu, a market share da Visa e da Mastercard. caiu de 30% ou 40% cada uma para 10%. Mas será assim? Com uma solução de 2 milhões. Na Europa, nós temos o Eurodigital, mas o pessoal já vai dizer bem, bem, o Eurodigital vai ser desenvolvido, mas temos que cobrar comissões em linha com as americanas, porque senão isto é competição desleal. Tudo o que eu quero dizer é o sistema de pagamentos, o Stripe, a cobrar 2% e 3% por transação em 2026, mas é maluco. Isto faz algum sentido? Software layer a cobrar 6%, desculpa, 2 a 3%. São máquinas de fazer dinheiro, irmão.",
+  "transcript_agreement": 0.84,
+  "caption_corrections": [
+    {
+      "from": "marca de share",
+      "to": "market share"
+    }
+  ],
+  "title": "PIX: como o Brasil mexeu com Visa e Mastercard",
+  "summary": "Um dos intervenientes afirma que o PIX, criado pelo Banco Central do Brasil, fez cair a quota da Visa e da Mastercard, e compara com o euro digital e com as comissões de 2% a 3% cobradas pela Stripe.",
+  "selection": {
+    "selector": "claude",
+    "score": 78,
+    "reason": "Fala de pagamentos e comissões, um tema do dia a dia, com números concretos, contraste com a Europa e um remate forte."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip19.mp4",
+  "sha256": "88757b017809ca56e66a1227ed8dc8fb1a2677e2b014700f0b107f3e426a9cb1",
+  "duration_seconds": 44.88,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 44.88,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.2,
+      "true_peak_db": -1.24,
+      "framed_share": 1.0,
+      "size_bytes": 19444614,
+      "fps": 25.0,
+      "duration_seconds": 44.88
+    }
+  },
+  "status": "delivered"
+}

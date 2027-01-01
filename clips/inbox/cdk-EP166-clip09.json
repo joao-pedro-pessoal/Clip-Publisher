@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip09",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 371.088,
+  "end_seconds": 446.07,
+  "start_timecode": "00:06:11.088",
+  "end_timecode": "00:07:26.070",
+  "transcript": "Uma coisa interessante que tu estás a dizer é que, por exemplo, o pessoal não tem a noção de que o valor das casas tem que evoluir ao ritmo da economia. Ou seja, significa-se se a valorização das casas for superior ao crescimento económico eventualmente não é possível é impossível claro se fosse fábricas não a indústria pode crescer claro porque a indústria puxa pela questão porque pode exportar claro as casas até uma certa medida pode exportar se for de Miami a casa está limitada vamos lá ver é isso a casa está limitada de duas maneiras uma delas é a yield há um momento em que ela é comprimida o suficiente que começas a ficar com alternativas melhores certo? O que é que tu começas a fazer? Começas a dividir cada vez mais a casa. Começas a meter cada vez mais pessoas para tentares que a yield acompanhe o preço de mercado. Áreas mais pequenas. Áreas mais pequenas. Portanto, tu estás a tentar que aquilo acompanhe outros locais mais competitivos. Isso. Mas vamos lá ver. É impossível O preço, por outro lado, tens que ter o comprador final. Portanto, tem que haver alguém para comprar. Até podes ter uma coisa extremamente barata. Do ponto de vista da rendibilidade, mas não há liquidez e não há capacidade de comprar. Se não houver liquidez, acabou. Não consegue continuar a subir. É o que acontece às bolhas.",
+  "transcript_agreement": 0.86,
+  "caption_corrections": [
+    {
+      "from": "a Hilda",
+      "to": "a yield"
+    }
+  ],
+  "title": "As casas podem subir para sempre?",
+  "summary": "Argumenta-se que o preço das casas não pode crescer indefinidamente acima da economia: há limites no rendimento das rendas e na existência de compradores. Sem liquidez, os preços deixam de subir, como acontece nas bolhas.",
+  "selection": {
+    "selector": "claude",
+    "score": 66,
+    "reason": "Tema da habitação, com uma explicação acessível e o exemplo das casas cada vez mais divididas. Precisa de mais de 60 segundos para chegar à conclusão."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip09.mp4",
+  "sha256": "d36c76317057f0051d27f030af1e9e3de91de57569338ef0db927b12caced3b4",
+  "duration_seconds": 75.0,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 31.76,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 31.76,
+      "to": 69.04,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 69.04,
+      "to": 75.0,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "passa dos 60s para manter o contexto"
+    ],
+    "metrics": {
+      "lufs": -14.03,
+      "true_peak_db": -1.24,
+      "framed_share": 1.0,
+      "size_bytes": 31655778,
+      "fps": 25.0,
+      "duration_seconds": 75.0
+    }
+  },
+  "status": "delivered"
+}

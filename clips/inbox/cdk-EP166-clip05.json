@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip05",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 7265.84,
+  "end_seconds": 7319.304,
+  "start_timecode": "02:01:05.840",
+  "end_timecode": "02:01:59.304",
+  "transcript": "Uma empresa sueca que tem escolas privadas na União Europeia. Porque a minha ideia é abrandamento económico, aumento dos conflitos sociais e a primeira coisa Onde é que está a inelasticidade? se aumentarem a insegurança, aumento de imigração, imigração de diferenças de cultura, se a economia abranda, tu começas a ter mais fricções culturais, não estou a dizer quem é que está mal ou certo, essas fricções começam a surgir, o ensino público começa a cair de qualidade porque tem que absorver a totalidade dos alunos, e depois tens a classe média que se calhar não estava tão disposta a pagar por escola privada, de repente diz, não, assim já não, e vai pagar, e o pricing power dispara. Então na Suécia? Há uma empresa sueca que compra escolas privadas na Europa toda. Foi o único pure play. Porque os private equity estão a comprar as escolas todas. E o único pure play que encontrei, cotado em bolsa, com size, é uma empresa sueca chamada Academedia. Única. De resto, está tudo comprado. Os private equity estão a limpar as escolas todas.",
+  "transcript_agreement": 0.87,
+  "caption_corrections": [
+    {
+      "from": "sem a economia à branda",
+      "to": "se a economia abranda"
+    }
+  ],
+  "title": "Porque investir em escolas privadas?",
+  "summary": "Um interveniente explica que investiu numa empresa sueca de escolas privadas por esperar abrandamento económico, mais tensões sociais e perda de qualidade no ensino público. Acrescenta que os fundos de private equity estão a comprar as escolas.",
+  "selection": {
+    "selector": "claude",
+    "score": 72,
+    "reason": "É uma tese pessoal e polémica sobre escola e classe média, contada como uma história de investimento."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip05.mp4",
+  "sha256": "19ebf27fdbf1dcca5483812de988420ad1e9582f381a7f447e2b920135fcba95",
+  "duration_seconds": 53.48,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 35.64,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 35.64,
+      "to": 41.64,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 41.64,
+      "to": 53.48,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.09,
+      "true_peak_db": -1.32,
+      "framed_share": 1.0,
+      "size_bytes": 23432645,
+      "fps": 25.0,
+      "duration_seconds": 53.48
+    }
+  },
+  "status": "delivered"
+}
