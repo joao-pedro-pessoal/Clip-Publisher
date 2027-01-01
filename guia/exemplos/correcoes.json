@@ -1,0 +1,29 @@
+{
+  "cdk-EP166-clip15": {
+    "title": "O próximo crash é em Portugal e Espanha?",
+    "start": 2341.84,
+    "end": 2383.672,
+    "corrections": [
+      {
+        "from": "outro caixa",
+        "to": "outro gajo"
+      },
+      {
+        "from": "cairam",
+        "to": "caíram"
+      }
+    ]
+  },
+  "cdk-EP166-clip07": {
+    "title": "12 anos sem crise: achamo-nos invencíveis?"
+  },
+  "cdk-EP166-clip14": {
+    "title": "Ser pobre nos EUA é assim tão mau?",
+    "corrections": [
+      {
+        "from": "já deprimado",
+        "to": "de jato privado"
+      }
+    ]
+  }
+}

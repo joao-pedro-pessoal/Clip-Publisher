@@ -13,6 +13,8 @@ Usa Python 3.11 ou superior em Linux, com a base de fusos horários, FFmpeg, ffp
 
 ## Gerar clipes
 
+**Regras, passos e exemplos para pessoas e para qualquer IA:** [guia/REGRAS.md](guia/REGRAS.md), [guia/COMO-FAZER.md](guia/COMO-FAZER.md), [guia/PROMPT.md](guia/PROMPT.md) e [guia/exemplos/](guia/exemplos/README.md).
+
 `generator/` cria clipes verticais e os JSON associados a partir de um episódio autorizado, e entrega-os em `clips/inbox/` depois de revisão. Ver [generator/README.md](generator/README.md). Não publica.
 
 Consulta o [guia de publicação](docs/publicacao.md) para o formato dos JSON, os horários de Lisboa, a validação do Zernio e as ligações em falta.
