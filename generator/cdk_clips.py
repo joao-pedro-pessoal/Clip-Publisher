@@ -126,12 +126,13 @@ def cmd_check(args):
         raise SystemExit("Corre generator/setup.sh")
 
 
-def choose(sents, taken, cfg, selector, log):
+def choose(sents, taken, cfg, selector, log, limit):
     import select_moments as sm
-    limit = cfg["clips"]["max_per_run"]
+    if not sents:
+        return []
     if selector in ("auto", "claude"):
         try:
-            found = sm.from_claude(sents, sm.ask_claude(sents, cfg["clips"], cfg["selection"], taken), cfg["clips"], log)
+            found = sm.from_claude(sents, sm.ask_by_parts(sents, cfg["clips"], cfg["selection"], taken, limit, log), cfg["clips"], log)
             return sm.distinct(found, taken, cfg["clips"], limit)
         except (RuntimeError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             if selector == "claude":
@@ -207,13 +208,16 @@ def cmd_generate(args):
         pending = [c for c in mine if needs_render(c, out)]
 
     if look:
-        log("A escolher momentos...")
+        goal = sm.target(min(args.duration or source["duration"], source["duration"] - args.start), cfg["clips"])
+        # `--more` completa o objetivo; se já foi atingido, tenta mais alguns.
+        wanted = max(goal - len(mine), cfg["clips"]["min_per_episode"])
+        log(f"A escolher momentos (objetivo {goal} para esta duração, já existem {len(mine)}, a procurar até {wanted})...")
         at = time.monotonic()
         taken = [{"start": c["start_seconds"], "end": c["end_seconds"], "same_source": c["source_sha256"] == sha,
                   "transcript": (read_json(out / f"{c['id']}.json") or read_json(INBOX / f"{c['id']}.json") or {}).get("transcript", "")}
                  for c in known]
         taken += sibling_clips(out, args.episode_id)
-        chosen = choose(tr.sentences(words), taken, cfg, args.selector, log)
+        chosen = choose(tr.sentences(words), taken, cfg, args.selector, log, wanted)
         stages["selection_seconds"] = round(time.monotonic() - at, 1)
         number = max([c["number"] for c in known if c["episode_id"] == args.episode_id], default=0)
         limit = min(source["duration"], args.start + args.duration if args.duration else source["duration"])

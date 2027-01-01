@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip04",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 7764.88,
+  "end_seconds": 7795.0,
+  "start_timecode": "02:09:24.880",
+  "end_timecode": "02:09:55.000",
+  "transcript": "Na Dinamarca, tu saías da Dinamarca um mesinho, os gajos controlavam-te a saída de avião e cortavam-te o subsídio. Direto. Tu nem tinhas que dizer nada. Eu conheci a malta que vivia lá. Veio para Portugal, na altura do Covid, ficou cá mais um mês. Controlaram-te a saída do aeroporto, cortaram-te o subsídio. Em Portugal, tu podes estar onde quiseres. Não é por acaso que a Madonna também teve cá, não é? Ou seja, o que quer dizer é, nós cá somos muito flexíveis nesta vertente e, portanto, atraíste muito capital que teve cá com rendimentos tax-free.",
+  "transcript_agreement": 0.85,
+  "caption_corrections": [
+    {
+      "from": "Mas por acaso",
+      "to": "Não é por acaso"
+    },
+    {
+      "from": "muitos flexíveis",
+      "to": "muito flexíveis"
+    }
+  ],
+  "title": "Na Dinamarca cortavam-te o subsídio",
+  "summary": "Compara-se o controlo de residência na Dinamarca com o de Portugal, que o interveniente considera muito flexível. Diz que isso atraiu muito capital com rendimentos isentos, e que houve quem saísse quando os benefícios acabaram ou foram contestados.",
+  "selection": {
+    "selector": "claude",
+    "score": 74,
+    "reason": "Exemplos concretos e um contraste entre países sobre impostos e benefícios que provoca reação."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip04.mp4",
+  "sha256": "f04ed3ec817190e8eb0f922b9dcd3e7ac5b77b8a5eff29cf8cbdcbae824dc2ad",
+  "duration_seconds": 30.12,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 6.0,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 6.0,
+      "to": 12.0,
+      "people": 2,
+      "layout": "split"
+    },
+    {
+      "from": 12.0,
+      "to": 30.12,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.17,
+      "true_peak_db": -1.37,
+      "framed_share": 1.0,
+      "size_bytes": 11084817,
+      "fps": 25.0,
+      "duration_seconds": 30.12
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

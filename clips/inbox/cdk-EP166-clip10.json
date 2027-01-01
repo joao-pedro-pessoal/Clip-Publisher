@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip10",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 5569.526,
+  "end_seconds": 5629.67,
+  "start_timecode": "01:32:49.526",
+  "end_timecode": "01:33:49.670",
+  "transcript": "Se o crédito seca, não há comprador. E o problema é que neste momento tens casas nas redondezas do Porto e nas redondezas de Lisboa, onde eu não estou a ver, o pessoal diz que é o estrangeiro. O estrangeiro não vai para ali. E portanto, tens 300k, 400k, coisas novas em Miraflores a 700k, um milhão e tal, em Cruz Quebrada, tens de apartamentos a um milhão e meio. O meu ponto aqui é não há um comprador para este tipo, o que vai acontecer na minha opinião é que mais sistémico é que muitas das promotoras imobiliárias ou as construtoras sabem disto, já passaram por isto e já fizeram as suas contingências, certo? A trabalhar com o dinheiro dos outros, não é? Exato, e o dinheiro que têm é de fora do sistema, certo? Pronto, portanto isto no limite estoura na banca, sempre outra vez. Agora, do ponto de vista do preço, depende da liquidação e o que é que o governo pode fazer. Mas sou sincero, o governo português não devia intervir. Mas também, isto não é que aquelas pessoas Mais uma vez, em linha com o que estamos a ver no mercado americano, quem se lixa são os compradores que vieram no fim. E os especuladores.",
+  "transcript_agreement": 0.86,
+  "caption_corrections": [
+    {
+      "from": "departamentos",
+      "to": "de apartamentos"
+    },
+    {
+      "from": "de história",
+      "to": "estoura"
+    }
+  ],
+  "title": "«Se o crédito seca, não há comprador»",
+  "summary": "Discute-se quem consegue comprar casas aos preços atuais nos arredores de Lisboa e do Porto se o crédito secar. Na opinião expressa, quem se prejudica são os compradores que chegaram no fim e os especuladores.",
+  "selection": {
+    "selector": "claude",
+    "score": 86,
+    "reason": "Abre com uma frase direta sobre habitação, dá exemplos de preços concretos e fecha com quem pode sair a perder."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip10.mp4",
+  "sha256": "7f83d12a3ce636338f15e21db43e4b34f7503c31d4ff487689ffa1c37d6ab9a2",
+  "duration_seconds": 60.16,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 28.52,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 28.52,
+      "to": 34.52,
+      "people": 3,
+      "layout": "split"
+    },
+    {
+      "from": 34.52,
+      "to": 52.84,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 52.84,
+      "to": 55.44,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 55.44,
+      "to": 60.16,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "28.5-34.5s: mais de duas pessoas, o split mostra só duas"
+    ],
+    "metrics": {
+      "lufs": -14.25,
+      "true_peak_db": -1.24,
+      "framed_share": 1.0,
+      "size_bytes": 20951610,
+      "fps": 25.0,
+      "duration_seconds": 60.16
+    }
+  },
+  "status": "delivered"
+}

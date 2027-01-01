@@ -70,11 +70,20 @@ Cada clipe leva um título fixo no topo (escondido no split, para não tapar car
 ## Repetir sem duplicar
 
 - Mesmo ficheiro e intervalo: nada é refeito. Só se renderiza o que falta, falhou ou foi alterado.
-- `--more` procura momentos novos, sem sobreposição nem texto semelhante aos existentes.
+- `--more` procura os momentos que faltam para o objetivo da duração (ou mais alguns, se já foi atingido), sem sobreposição nem texto semelhante aos existentes.
 - O mesmo ID com outro ficheiro é recusado.
 - `clips/manifest.json` guarda o que foi entregue, para outra sessão cloud saber o que já existe. Os rascunhos em `generator/output/` perdem-se quando o ambiente é reciclado.
 
 ## Configuração
+
+O número de clipes depende da duração: cerca de um por cada `minutes_per_clip` (8) minutos, entre `min_per_episode` e `max_per_episode`. É um máximo: momentos fracos não são forçados.
+
+| Episódio | Até |
+|---|---|
+| 30 min | 4 clipes |
+| 1 h | 8 clipes |
+| 2 h | 15 clipes |
+| 2 h 40 | 20 clipes |
 
 `config.json`: número e duração dos clipes, modelo do Claude, legendas e título (letra, cor, posição), `captions.replacements` (correções palavra a palavra, por exemplo nomes próprios) e limites de qualidade.
 

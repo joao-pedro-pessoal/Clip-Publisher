@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip03",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 6717.15,
+  "end_seconds": 6745.2,
+  "start_timecode": "01:51:57.150",
+  "end_timecode": "01:52:25.200",
+  "transcript": "A China tem um piloto do Yuan Digital em que a moeda tem uma data de expiração. Ou seja, tu recebes e tens tempo para investir ou para gastar. Se não fizeres nenhum, a moeda desaparece. Ou investes ou gastas. Que faz sentido. Ter o dinheiro à ordem é mau para a economia. Tens capital na economia que é não produtivo. Neste caso, não está à ordem. Ou seja, tem depósito a prazo. A financiar o governo e ajudar os bancos. Sim, exatamente. E ajudar os bancos.",
+  "transcript_agreement": 0.78,
+  "caption_corrections": [
+    {
+      "from": "protetivo",
+      "to": "produtivo"
+    }
+  ],
+  "title": "Dinheiro com prazo de validade?",
+  "summary": "É referido que na Europa já se fala em forçar o uso dos depósitos e que a China testa um yuan digital com data de expiração. Comenta-se que o dinheiro parado é mau para a economia, embora os depósitos a prazo financiem o Estado e os bancos.",
+  "selection": {
+    "selector": "claude",
+    "score": 79,
+    "reason": "Informação surpreendente sobre as poupanças de cada um, curta e fácil de perceber, com potencial para gerar discussão."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip03.mp4",
+  "sha256": "3e1f66c3b2f29be5e0116b28021b8375e47e6eb42d828134013cbcfe1fa70587",
+  "duration_seconds": 28.04,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 20.64,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 20.64,
+      "to": 28.04,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "rever legendas: concordância da transcrição 0.78"
+    ],
+    "metrics": {
+      "lufs": -13.77,
+      "true_peak_db": -1.29,
+      "framed_share": 1.0,
+      "size_bytes": 10959040,
+      "fps": 25.0,
+      "duration_seconds": 28.04
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -128,6 +129,37 @@ class Selection(unittest.TestCase):
         text = "Portanto, agora, as pessoas compram casas para depois arrendar a outros."
         self.assertEqual(sm.skip_opener(words(text))[0]["word"], "as")
         self.assertEqual(sm.skip_opener(words("Mas as pessoas compram casas para depois arrendar."))[0]["word"], "Mas")
+
+
+class ClipCount(unittest.TestCase):
+    def sentences(self, minutes):
+        return [{"id": i, "start": i * 10.0, "end": i * 10.0 + 9, "text": f"Frase {i}.", "complete": True} for i in range(minutes * 6)]
+
+    def test_target_grows_with_duration(self):
+        self.assertEqual([sm.target(m * 60, CFG["clips"]) for m in (5, 30, 60, 120, 161, 600)], [3, 4, 8, 15, 20, 30])
+
+    def test_windows_keep_every_sentence_once(self):
+        sents = self.sentences(161)
+        parts = sm.windows(sents)
+        self.assertEqual(len(parts), 5)
+        self.assertEqual([s for p in parts for s in p], sents)
+        self.assertEqual(len(sm.windows(self.sentences(12))), 1)
+
+    def test_every_part_is_asked_and_one_failure_is_tolerated(self):
+        sents, asked, notes = self.sentences(120), [], []
+
+        def reply(part, cfg, options, taken, count):
+            asked.append((part[0]["id"], count))
+            if part[0]["id"] == 0:
+                raise RuntimeError("falhou")
+            return [part[0]["id"]]
+        with mock.patch.object(sm, "ask_claude", side_effect=reply):
+            found = sm.ask_by_parts(sents, CFG["clips"], CFG["selection"], [], 15, notes.append)
+        self.assertEqual(sorted(asked), [(0, 6), (240, 6), (480, 6)])
+        self.assertEqual(found, [240, 480])
+        self.assertEqual(len(notes), 1)
+        with mock.patch.object(sm, "ask_claude", side_effect=RuntimeError("x")), self.assertRaises(RuntimeError):
+            sm.ask_by_parts(sents, CFG["clips"], CFG["selection"], [], 15, notes.append)
 
 
 class Rendering(unittest.TestCase):

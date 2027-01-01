@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip01",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 321.44,
+  "end_seconds": 369.35,
+  "start_timecode": "00:05:21.440",
+  "end_timecode": "00:06:09.350",
+  "transcript": "Que esquemas? É para o pessoal que falsifica documentos, pede créditos. Isto já anda aí por todo lado. Em nome dos filhos? Em nome dos filhos, falsificam documentos, extratos, recibos, etc. E vamos lá ver, a propensão a isto acontecer é normal que seja cada vez maior. Porque tu tens um salário mínimo e um médio tão baixo. E tens um mercado de imobiliário que cresce há 10 anos com pouca vol, high leverage, bons retornos. Com um salário baixo, o que é que mais tu podes fazer? Com altos impostos, o verde em cima disso. Queres trabalhar? Tens aqui esta taxa de IRS, esta e esta Segurança Social. Queres especular no mercado imobiliário? Tens a isenção de mais valias e redução do IRS. O que é que o governo está a dizer? Está a dizer não faça esses negócios ó meu compra imóveis. E que foi o que aconteceu?",
+  "transcript_agreement": 0.86,
+  "caption_corrections": [
+    {
+      "from": "É nome",
+      "to": "Em nome"
+    },
+    {
+      "from": "IR, esta e esta",
+      "to": "IRS, esta e esta"
+    },
+    {
+      "from": "inserção",
+      "to": "isenção"
+    },
+    {
+      "from": "redução do IR",
+      "to": "redução do IRS"
+    },
+    {
+      "from": "e o meu cumpra",
+      "to": "ó meu compra"
+    }
+  ],
+  "title": "Falsificar documentos para ter crédito?",
+  "summary": "Um dos intervenientes diz ouvir falar de muitos esquemas de crédito com documentos falsificados e liga-os aos salários baixos. Defende que os impostos penalizam o trabalho e favorecem o investimento em imóveis.",
+  "selection": {
+    "selector": "claude",
+    "score": 86,
+    "reason": "Começa com uma revelação sobre esquemas no crédito e chega a uma opinião forte sobre salários, impostos e casa, temas que tocam a todos."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip01.mp4",
+  "sha256": "e49dee9f48f3dc08dba376744b8927d8836abf00c63871a7425acd08972e20b0",
+  "duration_seconds": 47.92,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 47.92,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [],
+    "metrics": {
+      "lufs": -14.57,
+      "true_peak_db": -1.36,
+      "framed_share": 1.0,
+      "size_bytes": 17679931,
+      "fps": 25.0,
+      "duration_seconds": 47.92
+    }
+  },
+  "status": "delivered",
+  "edited": true
+}

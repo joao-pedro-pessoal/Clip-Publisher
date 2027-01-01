@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "cdk-EP166-clip12",
+  "test_media": false,
+  "episode_id": "EP166",
+  "source_sha256": "642c371076643e44271de3b65431cd858b5451b32348d2508ad8665065d9a58e",
+  "start_seconds": 5660.112,
+  "end_seconds": 5706.79,
+  "start_timecode": "01:34:20.112",
+  "end_timecode": "01:35:06.790",
+  "transcript": "O pessoal fala em mudar as regras do imobiliário, toda a gente começa a gritar. Mas, caramba, mudaram-me os impostos na Galp e ninguém grita. Então eu não posso ter ações da Galp porque é que o Estado vai lá meter o Então, eles podem mudar uma coisa, mas outra O que quer dizer que primeiro é altamente enviesada a forma como a Galp também é propriedade. Se tiveres ações da Galp é parte da tua propriedade. Se o governo de um momento para o outro decide mudar as regras E consequentemente tu dizes, ok, o governo mudou as regras, o meu retorno esperado, o que acontece ao retorno esperado? Sempre que tu alteras as regras, à partida. Altera. Se altera, pode ser melhor, pode ser pior. Mas tu dizes, ok, este governo tem a capacidade de mudar. Imobiliário é a mesma coisa. Tu dizes assim, ah, disseram que as rendas não iam ser, era 10% até à renda moderada, que é 99% das rendas em Portugal, tem um imposto de 10% e agora estou a voltar para trás. Fim do mundo.",
+  "transcript_agreement": 0.93,
+  "caption_corrections": [
+    {
+      "from": "Até eu",
+      "to": "Então eu"
+    },
+    {
+      "from": "Com o que dizer",
+      "to": "O que quer dizer"
+    },
+    {
+      "from": "Altera, pode",
+      "to": "Se altera, pode"
+    },
+    {
+      "from": "dizeram",
+      "to": "disseram"
+    }
+  ],
+  "title": "Mudar regras nas casas é o fim do mundo?",
+  "summary": "Critica-se que mudanças de impostos numa empresa como a Galp não gerem protestos, ao contrário de mudanças nas regras do imobiliário. O argumento é que em ambos os casos se altera o retorno esperado de quem investe.",
+  "selection": {
+    "selector": "claude",
+    "score": 74,
+    "reason": "Opinião forte e discutível sobre impostos e rendas, com uma comparação concreta."
+  },
+  "required_hashtag": "#cdkclips",
+  "review_required": true,
+  "file": "cdk-EP166-clip12.mp4",
+  "sha256": "a7a45e6b908d287fd3102a36a4b121e979d28f8d225defec8eb2a7a4a93fca6f",
+  "duration_seconds": 46.68,
+  "framing": [
+    {
+      "from": 0.0,
+      "to": 20.52,
+      "people": 1,
+      "layout": "speaker"
+    },
+    {
+      "from": 20.52,
+      "to": 26.52,
+      "people": 3,
+      "layout": "split"
+    },
+    {
+      "from": 26.52,
+      "to": 46.68,
+      "people": 1,
+      "layout": "speaker"
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "notes": [
+      "20.5-26.5s: mais de duas pessoas, o split mostra só duas"
+    ],
+    "metrics": {
+      "lufs": -14.1,
+      "true_peak_db": -0.82,
+      "framed_share": 1.0,
+      "size_bytes": 19980123,
+      "fps": 25.0,
+      "duration_seconds": 46.68
+    }
+  },
+  "status": "delivered"
+}
