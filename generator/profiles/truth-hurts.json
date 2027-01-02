@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "required_hashtag": "#ad",
+  "language": "en",
+  "clips": {
+    "minutes_per_clip": 6,
+    "min_per_episode": 4,
+    "max_per_episode": 12,
+    "min_seconds": 20,
+    "max_seconds": 45,
+    "context_max_seconds": 60,
+    "max_overlap": 0.0,
+    "max_text_similarity": 0.25,
+    "pad_start_seconds": 0.12,
+    "pad_end_seconds": 0.35
+  },
+  "selection": {
+    "claude_model": "sonnet",
+    "claude_timeout_seconds": 600
+  },
+  "captions": {
+    "font": "Inter ExtraBold",
+    "font_size": 92,
+    "uppercase": true,
+    "highlight_color": "&H0000E5FF&",
+    "max_words": 4,
+    "max_lines": 2,
+    "side_margin": 150,
+    "bottom_margin": 480,
+    "replacements": {}
+  },
+  "title": {
+    "font": "Inter ExtraBold",
+    "font_size": 62,
+    "color": "&H00101010",
+    "box_color": "&H0000D5FF",
+    "side_margin": 110,
+    "top_margin": 300
+  },
+  "quality": {
+    "max_bytes": 99614720,
+    "min_source_height": 720,
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.5,
+    "max_true_peak_db": -0.5,
+    "max_silence_seconds": 2.5,
+    "min_transcript_agreement": 0.6,
+    "min_framed_share": 0.85
+  },
+  "required_mention": "@truth_hurts_show",
+  "logo": {
+    "width": 420,
+    "height": 130,
+    "top": 140
+  }
+}

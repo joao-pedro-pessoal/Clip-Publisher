@@ -385,7 +385,13 @@ def render(video, clip, words, out, cache, work, cfg, test_media=False, title=No
     # Número exato de frames por parte: o áudio é contínuo e a imagem não pode derivar.
     graph = "".join(f"[{i}:v]fps={fps},scale={W}:{H},setsar=1,tpad=stop_mode=clone:stop_duration=1,"
                     f"trim=end_frame={p['frames']},setpts=PTS-STARTPTS[v{i}];" for i, p in enumerate(parts))
-    graph += "".join(f"[v{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0[cut];[cut]ass=captions.ass,format=yuv420p[v];"
+    graph += "".join(f"[v{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0[cut];"
+    logo = cfg.get("logo")  # só os perfis que o pedem; por omissão não há logótipo
+    if logo:
+        graph += (f"[{len(parts) + 1}:v]scale={logo['width']}:{logo['height']}:force_original_aspect_ratio=decrease,format=rgba[logo];"
+                  f"[cut]ass=captions.ass[text];[text][logo]overlay=(W-w)/2:{logo['top']}:format=auto,format=yuv420p[v];")
+    else:
+        graph += "[cut]ass=captions.ass,format=yuv420p[v];"
     target = cfg["quality"]["target_lufs"]
     audio_input = ["-ss", start, "-t", duration, "-i", video]
     m = measure_loudness(audio_input, target)
@@ -401,7 +407,7 @@ def render(video, clip, words, out, cache, work, cfg, test_media=False, title=No
         cmd += ["-i", part["file"]]
     comment = ["-metadata", "comment=SYNTHETIC TEST MEDIA - DO NOT PUBLISH"] if test_media else []
     # maxrate garante que nem um clipe de 90 s chega aos 100 MiB do GitHub.
-    cmd += [*audio_input, "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-map_metadata", "-1", *comment,
+    cmd += [*audio_input, *(["-i", logo["path"]] if logo else []), "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-map_metadata", "-1", *comment,
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high", "-maxrate", "8M", "-bufsize", "16M",
             "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-movflags", "+faststart", out.resolve()]
     run(cmd, cwd=work)

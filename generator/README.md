@@ -102,3 +102,17 @@ python3 -m unittest discover -s generator/tests
 ```
 
 `tests/make_synthetic_episode.py` cria um episódio falso (vozes TTS abertas e caras desenhadas). Processa-se com `--test-media`: os clipes chamam-se `test-cdk-…` e `deliver` recusa-os sempre.
+
+## Perfil Truth Hurts (Curiosity Relay)
+
+`truth_hurts.py` reutiliza este gerador para clipes NBA em inglês, com logótipo durante todo o clipe, sem alterar o CdK. As regras estão em [docs/curiosity-relay-truth-hurts.md](../docs/curiosity-relay-truth-hurts.md). Não tem comando de entrega: tudo fica em `generator/output/curiosity-relay/` (ignorado pelo Git).
+
+```bash
+python3 generator/truth_hurts.py generate generator/input/video.mp4 --episode-id EP001 --logo generator/input/logo.png --authorized
+```
+
+```bash
+python3 generator/truth_hurts.py package generator/output/curiosity-relay/truth-hurts/EP001 --texts textos.json
+```
+
+`textos.json`: `{"clips": {"truth-hurts-EP001-clip01": {"title": "...", "caption": "... @truth_hurts_show", "hashtags": ["#ad", "#NBA"], "why": "..."}}, "rejected": {}}`. A ordem dos clipes é a ordem recomendada.
